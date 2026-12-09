@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>折光海图 · Prism Chart</title>
+<style>
+  :root, :root[data-theme="light"] {
+    --bg: #f1ece1;
+    --bg2: #e4dccb;
+    --surface: rgba(252, 249, 242, 0.84);
+    --ink: #10212e;
+    --ink-soft: #3a5261;
+    --ink-muted: #657986;
+    --line: rgba(16, 33, 46, 0.14);
+    --accent: #0d5c6e;
+    --warm: #c2552d;
+    --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+    --sans: "Plus Jakarta Sans", "PingFang SC", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  :root[data-theme="dark"] {
+    --bg: #07131b;
+    --bg2: #0c1f2c;
+    --surface: rgba(12, 27, 38, 0.8);
+    --ink: #ebf1ef;
+    --ink-soft: #bdd0d8;
+    --ink-muted: #7c99a8;
+    --line: rgba(186, 220, 230, 0.16);
+    --accent: #63cddb;
+    --warm: #e8925a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background: radial-gradient(circle at 50% 42%, var(--bg) 0%, var(--bg2) 100%);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .title-wrap {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+  }
+  .title-wrap b {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .title-wrap span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+  .stat {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn:hover {
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .btn-primary:hover {
+    background: var(--warm);
+    border-color: var(--warm);
+    color: #fffaf4;
+  }
+  body.is-embed .standalone-only { display: none; }
+
+  .stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  .levels {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    flex-shrink: 0;
+    overflow-x: auto;
+  }
+  .lvl-dot {
+    min-width: 30px;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lvl-dot:hover { color: var(--ink); border-color: var(--accent); }
+  .lvl-dot.is-cleared { color: var(--accent); border-color: rgba(13, 92, 110, 0.45); }
+  .lvl-dot.is-active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .win-banner {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translate(-50%, 16px);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--warm);
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap;
+  }
+  .win-banner.is-show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+  }
+  .win-banner .stars {
+    color: var(--warm);
+    letter-spacing: 3px;
+    font-size: 15px;
+  }
+  .win-banner b {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .legend {
+    position: absolute;
+    left: 16px;
+    top: 10px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    pointer-events: none;
+  }
+  @media (max-width: 600px) {
+    .legend { display: none; }
+    .title-wrap span { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="bar">
+    <div class="row">
+      <a class="btn standalone-only" href="/games/">← 游艺厅</a>
+      <div class="title-wrap">
+        <b id="ui-name">I · 初芒</b>
+        <span id="ui-note">点击铜镜折射光束至同色航标</span>
+      </div>
+    </div>
+    <div class="row">
+      <span class="stat" id="ui-moves">步数 0 / 目标 2</span>
+      <span class="stat" id="ui-stars">★ 0</span>
+      <button type="button" class="btn" id="btn-reset" title="重置本图 (R)">↻ 重置</button>
+      <button type="button" class="btn" id="btn-mute" title="开关音效 (M)">♪ 开</button>
+      <button type="button" class="btn standalone-only" id="btn-theme" title="切换主题">◐</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="legend">／＼ 铜镜可旋转 · ◈ 分光棱镜透射并折转 · ◉ 滤色镜改变光色</div>
+    <canvas id="c"></canvas>
+    <div class="win-banner" id="win-banner">
+      <span class="stars" id="win-stars">★★★</span>
+      <b id="win-label">航标全亮</b>
+      <button type="button" class="btn btn-primary" id="btn-next">下一张海图 →</button>
+    </div>
+  </div>
+
+  <div class="levels" id="levels"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var STORAGE_KEY = "emo_game_best_prism";
+  var PROGRESS_KEY = "emo_game_prism_progress_v1";
+  if (new URLSearchParams(location.search).get("embed") === "1") {
+    document.body.classList.add("is-embed");
+  }
+
+  /* Theme */
+  var isDark = false;
+  function applyTheme(raw) {
+    var mode = raw || localStorage.getItem("meek_theme") || "light";
+    var eff = mode === "auto"
+      ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      : (mode === "dark" ? "dark" : "light");
+    isDark = eff === "dark";
+    document.documentElement.setAttribute("data-theme", eff);
+  }
+  applyTheme();
+  window.addEventListener("message", function (e) {
+    if (e.data && e.data.type === "atelier-theme") applyTheme(e.data.mode);
+    if (e.data && e.data.type === "atelier-focus") window.focus();
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key === "meek_theme") applyTheme(e.newValue);
+  });
+  try { window.parent.postMessage({ type: "atelier-request-theme" }, "*"); } catch (_) {}
+  document.getElementById("btn-theme").addEventListener("click", function () {
+    var next = isDark ? "light" : "dark";
+    localStorage.setItem("meek_theme", next);
+    applyTheme(next);
+  });
+
+  /* Audio */
+  var audioCtx = null, muted = false;
+  function getCtx() {
+    if (muted) return null;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    } catch (_) { return null; }
+  }
+  function sfxTick(rot) {
+    var c = getCtx();
+    if (!c) return;
+    var t = c.currentTime;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(rot === 0 ? 520 : 620, t);
+    o.frequency.exponentialRampToValueAtTime(220, t + 0.06);
+    g.gain.setValueAtTime(0.08, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+    o.connect(g).connect(c.destination);
+    o.start(t); o.stop(t + 0.08);
+  }
+  function sfxWin() {
+    var c = getCtx();
+    if (!c) return;
+    var t = c.currentTime;
+    [392.0, 493.88, 587.33, 783.99].forEach(function (freq, i) {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(freq, t + i * 0.07);
+      g.gain.setValueAtTime(0.001, t + i * 0.07);
+      g.gain.linearRampToValueAtTime(0.085, t + i * 0.07 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0007, t + i * 0.07 + 0.9);
+      o.connect(g).connect(c.destination);
+      o.start(t + i * 0.07); o.stop(t + i * 0.07 + 0.95);
+    });
+  }
+
+  /* Grid constants: dirs 0=N(0,-1), 1=E(1,0), 2=S(0,1), 3=W(-1,0) */
+  var DX = [0, 1, 0, -1];
+  var DY = [-1, 0, 1, 0];
+  var COLS = 9, ROWS = 6;
+  function reflect(dir, rot) { return rot === 0 ? (dir ^ 1) : (3 - dir); }
+
+  /* 10 handcrafted architectural charts (verified solvable via BFS) */
+  var LEVELS = [
+    {
+      roman: "I", name: "初芒", note: "旋转两面黄铜镜，将金光引入东岸航标", par: 2,
+      items: [
+        { t: "src", x: 1, y: 1, dir: 1, c: "gold" },
+        { t: "mir", x: 5, y: 1, rot: 0 },
+        { t: "mir", x: 5, y: 4, rot: 0 },
+        { t: "mir", x: 7, y: 4, rot: 0 },
+        { t: "tgt", x: 7, y: 1, c: "gold" },
+        { t: "wall", x: 6, y: 1 }
+      ]
+    },
+    {
+      roman: "II", name: "绕礁", note: "避开玄武岩暗柱，折返穿过海峡", par: 4,
+      items: [
+        { t: "src", x: 0, y: 4, dir: 1, c: "teal" },
+        { t: "mir", x: 2, y: 4, rot: 1 },
+        { t: "mir", x: 2, y: 1, rot: 1 },
+        { t: "mir", x: 6, y: 1, rot: 0 },
+        { t: "mir", x: 6, y: 4, rot: 0 },
+        { t: "tgt", x: 8, y: 4, c: "teal" },
+        { t: "wall", x: 4, y: 4 },
+        { t: "wall", x: 4, y: 3 }
+      ]
+    },
+    {
+      roman: "III", name: "分澜", note: "分光棱镜会让光束同时直行与折转", par: 3,
+      items: [
+        { t: "src", x: 1, y: 3, dir: 1, c: "gold" },
+        { t: "spl", x: 4, y: 3, rot: 1 },
+        { t: "mir", x: 4, y: 1, rot: 1 },
+        { t: "mir", x: 7, y: 3, rot: 0 },
+        { t: "tgt", x: 7, y: 1, c: "gold" },
+        { t: "tgt", x: 7, y: 5, c: "gold" }
+      ]
+    },
+    {
+      roman: "IV", name: "移色", note: "滤色镜可将光束转译为目标波长", par: 3,
+      items: [
+        { t: "src", x: 1, y: 2, dir: 1, c: "gold" },
+        { t: "spl", x: 3, y: 2, rot: 1 },
+        { t: "tgt", x: 3, y: 0, c: "gold" },
+        { t: "flt", x: 5, y: 2, c: "teal" },
+        { t: "mir", x: 7, y: 2, rot: 0 },
+        { t: "mir", x: 7, y: 5, rot: 1 },
+        { t: "tgt", x: 4, y: 5, c: "teal" },
+        { t: "wall", x: 5, y: 4 }
+      ]
+    },
+    {
+      roman: "V", name: "双灯", note: "两束异色潮光可无碍交错穿越", par: 4,
+      items: [
+        { t: "src", x: 0, y: 1, dir: 1, c: "gold" },
+        { t: "src", x: 0, y: 4, dir: 1, c: "teal" },
+        { t: "mir", x: 3, y: 1, rot: 0 },
+        { t: "mir", x: 3, y: 5, rot: 0 },
+        { t: "mir", x: 5, y: 4, rot: 1 },
+        { t: "mir", x: 5, y: 0, rot: 1 },
+        { t: "tgt", x: 8, y: 5, c: "gold" },
+        { t: "tgt", x: 8, y: 0, c: "teal" },
+        { t: "wall", x: 6, y: 1 },
+        { t: "wall", x: 6, y: 4 }
+      ]
+    },
+    {
+      roman: "VI", name: "三叉星", note: "一盏灯塔经双棱镜分照三座航标", par: 4,
+      items: [
+        { t: "src", x: 4, y: 5, dir: 0, c: "teal" },
+        { t: "spl", x: 4, y: 3, rot: 0 },
+        { t: "mir", x: 1, y: 3, rot: 0 },
+        { t: "spl", x: 4, y: 1, rot: 1 },
+        { t: "mir", x: 7, y: 1, rot: 0 },
+        { t: "flt", x: 1, y: 2, c: "gold" },
+        { t: "tgt", x: 1, y: 0, c: "gold" },
+        { t: "tgt", x: 4, y: 0, c: "teal" },
+        { t: "tgt", x: 7, y: 4, c: "teal" }
+      ]
+    },
+    {
+      roman: "VII", name: "回廊", note: "沿外廓折行，借同一枚航标透射抵达终点", par: 4,
+      items: [
+        { t: "src", x: 1, y: 5, dir: 0, c: "gold" },
+        { t: "mir", x: 1, y: 1, rot: 1 },
+        { t: "spl", x: 4, y: 1, rot: 0 },
+        { t: "tgt", x: 6, y: 1, c: "gold" },
+        { t: "mir", x: 8, y: 1, rot: 0 },
+        { t: "flt", x: 8, y: 3, c: "coral" },
+        { t: "mir", x: 8, y: 5, rot: 0 },
+        { t: "tgt", x: 5, y: 5, c: "coral" },
+        { t: "mir", x: 3, y: 5, rot: 0 },
+        { t: "tgt", x: 3, y: 3, c: "coral" },
+        { t: "tgt", x: 4, y: 3, c: "gold" },
+        { t: "wall", x: 4, y: 4 }
+      ]
+    },
+    {
+      roman: "VIII", name: "三原潮", note: "金、青、朱三色同归一张海图", par: 3,
+      items: [
+        { t: "src", x: 0, y: 2, dir: 1, c: "gold" },
+        { t: "spl", x: 2, y: 2, rot: 1 },
+        { t: "mir", x: 2, y: 0, rot: 1 },
+        { t: "flt", x: 5, y: 0, c: "teal" },
+        { t: "tgt", x: 8, y: 0, c: "teal" },
+        { t: "spl", x: 5, y: 2, rot: 0 },
+        { t: "tgt", x: 8, y: 2, c: "gold" },
+        { t: "flt", x: 5, y: 3, c: "coral" },
+        { t: "mir", x: 5, y: 5, rot: 0 },
+        { t: "mir", x: 2, y: 5, rot: 0 },
+        { t: "tgt", x: 2, y: 4, c: "coral" },
+        { t: "wall", x: 3, y: 1 },
+        { t: "wall", x: 6, y: 4 }
+      ]
+    },
+    {
+      roman: "IX", name: "对镜阵", note: "巧用三重分光，以最少旋动连缀五标", par: 5,
+      items: [
+        { t: "src", x: 0, y: 3, dir: 1, c: "teal" },
+        { t: "spl", x: 2, y: 3, rot: 0 },
+        { t: "mir", x: 2, y: 5, rot: 0 },
+        { t: "tgt", x: 4, y: 5, c: "teal" },
+        { t: "mir", x: 7, y: 5, rot: 1 },
+        { t: "tgt", x: 7, y: 4, c: "teal" },
+        { t: "spl", x: 4, y: 3, rot: 1 },
+        { t: "tgt", x: 6, y: 3, c: "teal" },
+        { t: "mir", x: 4, y: 1, rot: 1 },
+        { t: "flt", x: 5, y: 1, c: "gold" },
+        { t: "spl", x: 7, y: 1, rot: 0 },
+        { t: "tgt", x: 8, y: 1, c: "gold" },
+        { t: "tgt", x: 7, y: 0, c: "gold" },
+        { t: "wall", x: 7, y: 3 },
+        { t: "wall", x: 2, y: 1 }
+      ]
+    },
+    {
+      roman: "X", name: "天球仪", note: "双灯折射与分光共鸣的终章海图", par: 6,
+      items: [
+        { t: "src", x: 0, y: 0, dir: 1, c: "gold" },
+        { t: "src", x: 8, y: 5, dir: 3, c: "teal" },
+        { t: "spl", x: 3, y: 0, rot: 0 },
+        { t: "mir", x: 7, y: 0, rot: 0 },
+        { t: "flt", x: 7, y: 1, c: "coral" },
+        { t: "mir", x: 7, y: 3, rot: 1 },
+        { t: "tgt", x: 6, y: 3, c: "coral" },
+        { t: "mir", x: 3, y: 3, rot: 0 },
+        { t: "tgt", x: 4, y: 3, c: "gold" },
+        { t: "spl", x: 5, y: 5, rot: 0 },
+        { t: "mir", x: 1, y: 5, rot: 0 },
+        { t: "mir", x: 1, y: 2, rot: 0 },
+        { t: "tgt", x: 2, y: 2, c: "teal" },
+        { t: "tgt", x: 6, y: 2, c: "teal" },
+        { t: "mir", x: 5, y: 4, rot: 0 },
+        { t: "tgt", x: 8, y: 4, c: "teal" },
+        { t: "wall", x: 5, y: 3 }
+      ]
+    }
+  ];
+
+  function generateEndless() {
+    for (var attempt = 0; attempt < 80; attempt++) {
+      var grid = {};
+      function occ(x, y) { return grid[x + "," + y]; }
+      function set(obj) { grid[obj.x + "," + obj.y] = obj; }
+      var sy = 1 + Math.floor(Math.random() * (ROWS - 2));
+      var c0 = Math.random() < 0.5 ? "gold" : "teal";
+      var c1 = c0 === "gold" ? "teal" : "coral";
+      var items = [];
+      var src = { t: "src", x: 0, y: sy, dir: 1, c: c0 };
+      set(src); items.push(src);
+
+      var cx = 0, cy = sy, dir = 1;
+      var corners = [];
+      var ok = true;
+      var turns = 3 + Math.floor(Math.random() * 2);
+      var usedCells = { "0,0": false };
+      usedCells[cx + "," + cy] = true;
+
+      for (var step = 0; step < turns; step++) {
+        var opts = [];
+        for (var dist = 2; dist <= 5; dist++) {
+          var nx = cx + DX[dir] * dist;
+          var ny = cy + DY[dir] * dist;
+          if (nx < 1 || nx >= COLS - 1 || ny < 0 || ny >= ROWS) break;
+          var clear = true;
+          for (var s = 1; s <= dist; s++) {
+            if (usedCells[(cx + DX[dir] * s) + "," + (cy + DY[dir] * s)]) clear = false;
+          }
+          if (clear) opts.push({ x: nx, y: ny, d: dist });
+        }
+        if (!opts.length) { ok = false; break; }
+        var pick = opts[Math.floor(Math.random() * opts.length)];
+        for (var s2 = 1; s2 <= pick.d; s2++) {
+          usedCells[(cx + DX[dir] * s2) + "," + (cy + DY[dir] * s2)] = true;
+        }
+        var rot = Math.random() < 0.5 ? 0 : 1;
+        var ndir = reflect(dir, rot);
+        var nxCheck = pick.x + DX[ndir];
+        var nyCheck = pick.y + DY[ndir];
+        if (nxCheck < 0 || nxCheck >= COLS || nyCheck < 0 || nyCheck >= ROWS) {
+          rot = 1 - rot;
+          ndir = reflect(dir, rot);
+        }
+        var piece = { t: "mir", x: pick.x, y: pick.y, rot: rot, _sol: rot };
+        set(piece); items.push(piece); corners.push(piece);
+        cx = pick.x; cy = pick.y; dir = ndir;
+      }
+      if (!ok) continue;
+      // Place final target
+      var tOpts = [];
+      for (var td = 1; td <= 5; td++) {
+        var tx = cx + DX[dir] * td, ty = cy + DY[dir] * td;
+        if (tx < 0 || tx >= COLS || ty < 0 || ty >= ROWS) break;
+        if (usedCells[tx + "," + ty]) break;
+        tOpts.push({ x: tx, y: ty, d: td });
+      }
+      if (!tOpts.length) continue;
+      var tPick = tOpts[tOpts.length - 1];
+      for (var s3 = 1; s3 <= tPick.d; s3++) usedCells[(cx + DX[dir] * s3) + "," + (cy + DY[dir] * s3)] = true;
+      var tgtColor = c0;
+      if (tPick.d >= 2) {
+        var flt = { t: "flt", x: cx + DX[dir], y: cy + DY[dir], c: c1 };
+        set(flt); items.push(flt);
+        tgtColor = c1;
+      }
+      var tgt = { t: "tgt", x: tPick.x, y: tPick.y, c: tgtColor };
+      set(tgt); items.push(tgt);
+
+      // Add a couple decorative blocking walls off-path
+      var wAdded = 0;
+      for (var wTry = 0; wTry < 20 && wAdded < 3; wTry++) {
+        var wx = 1 + Math.floor(Math.random() * (COLS - 2));
+        var wy = Math.floor(Math.random() * ROWS);
+        if (!usedCells[wx + "," + wy] && !occ(wx, wy)) {
+          var wl = { t: "wall", x: wx, y: wy };
+          set(wl); items.push(wl); wAdded++;
+        }
+      }
+
+      // Scramble at least 2 corners
+      var flips = 0;
+      corners.forEach(function (c, i) {
+        if (i === 0 || i === corners.length - 1 || Math.random() < 0.65) {
+          c.rot = 1 - c.rot;
+          flips++;
+        }
+        delete c._sol;
+      });
+      var test = trace(items);
+      if (!test.solved && flips >= 2) {
+        return { roman: "∞", name: "无垠星图", note: "随机生成的海域光路，点亮全部航标即可换图", par: flips, items: items };
+      }
+    }
+    return JSON.parse(JSON.stringify(LEVELS[3]));
+  }
+
+  /* Optical Ray Tracer */
+  function trace(items) {
+    var byKey = {};
+    var targets = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      byKey[it.x + "," + it.y] = it;
+      if (it.t === "tgt") targets.push(it);
+    }
+    var segs = [];
+    var hits = [];
+    var litSet = {};
+    var visited = {};
+    var queue = [];
+    for (var s = 0; s < items.length; s++) {
+      if (items[s].t === "src") {
+        queue.push({ x: items[s].x, y: items[s].y, dir: items[s].dir, c: items[s].c });
+      }
+    }
+    var guard = 0;
+    while (queue.length && guard++ < 400) {
+      var ray = queue.shift();
+      var x = ray.x, y = ray.y, dir = ray.dir, col = ray.c;
+      while (guard++ < 600) {
+        var stateKey = x + "," + y + "," + dir + "," + col;
+        if (visited[stateKey]) break;
+        visited[stateKey] = true;
+        var nx = x + DX[dir];
+        var ny = y + DY[dir];
+        if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) {
+          segs.push({ x1: x, y1: y, x2: x + DX[dir] * 0.55, y2: y + DY[dir] * 0.55, c: col });
+          break;
+        }
+        segs.push({ x1: x, y1: y, x2: nx, y2: ny, c: col });
+        x = nx; y = ny;
+        var cell = byKey[x + "," + y];
+        if (!cell) continue;
+        if (cell.t === "wall" || cell.t === "src") {
+          hits.push({ x: x, y: y, c: col });
+          break;
+        }
+        if (cell.t === "tgt") {
+          if (cell.c === col) {
+            litSet[x + "," + y] = true;
+            hits.push({ x: x, y: y, c: col, big: true });
+          }
+          continue;
+        }
+        if (cell.t === "flt") {
+          col = cell.c;
+          hits.push({ x: x, y: y, c: col });
+          continue;
+        }
+        if (cell.t === "mir") {
+          hits.push({ x: x, y: y, c: col });
+          dir = reflect(dir, cell.rot);
+          continue;
+        }
+        if (cell.t === "spl") {
+          hits.push({ x: x, y: y, c: col });
+          var rdir = reflect(dir, cell.rot);
+          queue.push({ x: x, y: y, dir: rdir, c: col });
+          continue;
+        }
+      }
+    }
+    var solved = targets.length > 0 && targets.every(function (t) { return !!litSet[t.x + "," + t.y]; });
+    return { segs: segs, hits: hits, litSet: litSet, solved: solved };
+  }
+
+  /* Progress & State */
+  var progress = {};
+  try { progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}") || {}; } catch (_) {}
+  var endlessClears = Number(progress._endless || 0) || 0;
+
+  var currentIdx = 0; // 0..9 or 10 for endless
+  var currentLevel = null;
+  var boardItems = [];
+  var result = { segs: [], hits: [], litSet: {}, solved: false };
+  var moves = 0;
+  var won = false;
+  var hoverCell = null;
+  var cursorCell = { x: 4, y: 2, visible: false };
+  var sparks = [];
+
+  var uiName = document.getElementById("ui-name");
+  var uiNote = document.getElementById("ui-note");
+  var uiMoves = document.getElementById("ui-moves");
+  var uiStars = document.getElementById("ui-stars");
+  var winBanner = document.getElementById("win-banner");
+  var winStars = document.getElementById("win-stars");
+  var winLabel = document.getElementById("win-label");
+  var btnNext = document.getElementById("btn-next");
+  var levelsBar = document.getElementById("levels");
+
+  function totalStars() {
+    var sum = 0;
+    for (var i = 0; i < LEVELS.length; i++) sum += Number(progress[i] || 0);
+    return sum + endlessClears;
+  }
+
+  function syncStarsStorage() {
+    var tot = totalStars();
+    uiStars.textContent = "★ " + tot;
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+      var prev = Number(localStorage.getItem(STORAGE_KEY) || 0) || 0;
+      if (tot > prev) localStorage.setItem(STORAGE_KEY, String(tot));
+      window.parent.postMessage({ type: "atelier-score", game: "prism-chart", score: tot, best: Math.max(tot, prev) }, "*");
+    } catch (_) {}
+  }
+
+  function renderLevelDots() {
+    levelsBar.innerHTML = "";
+    LEVELS.forEach(function (lv, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lvl-dot" + (i === currentIdx ? " is-active" : "") + (progress[i] ? " is-cleared" : "");
+      b.textContent = lv.roman;
+      b.title = lv.roman + " · " + lv.name + (progress[i] ? " (" + "★".repeat(progress[i]) + ")" : "");
+      b.addEventListener("click", function () { loadLevel(i); });
+      levelsBar.appendChild(b);
+    });
+    var inf = document.createElement("button");
+    inf.type = "button";
+    inf.className = "lvl-dot" + (currentIdx === LEVELS.length ? " is-active" : "");
+    inf.textContent = "∞";
+    inf.title = "无限随机星图";
+    inf.addEventListener("click", function () { loadLevel(LEVELS.length); });
+    levelsBar.appendChild(inf);
+  }
+
+  function loadLevel(idx, freshEndless) {
+    currentIdx = idx;
+    if (idx >= LEVELS.length) {
+      currentLevel = (freshEndless || !currentLevel || currentLevel.roman !== "∞") ? generateEndless() : currentLevel;
+    } else {
+      currentLevel = LEVELS[idx];
+    }
+    boardItems = currentLevel.items.map(function (it) {
+      var copy = Object.assign({}, it);
+      copy.angle = it.rot === 1 ? Math.PI * 0.25 : -Math.PI * 0.25;
+      copy.glow = 0;
+      return copy;
+    });
+    moves = 0;
+    won = false;
+    winBanner.classList.remove("is-show");
+    uiName.textContent = currentLevel.roman + " · " + currentLevel.name;
+    uiNote.textContent = currentLevel.note;
+    recalc(false);
+    renderLevelDots();
+  }
+
+  function recalc(allowWin) {
+    result = trace(boardItems);
+    uiMoves.textContent = "步数 " + moves + " / 目标 " + currentLevel.par;
+    if (allowWin && !won && result.solved) {
+      won = true;
+      sfxWin();
+      var stars = moves <= currentLevel.par ? 3 : moves <= currentLevel.par + 2 ? 2 : 1;
+      if (currentIdx < LEVELS.length) {
+        progress[currentIdx] = Math.max(progress[currentIdx] || 0, stars);
+      } else {
+        endlessClears += 1;
+        progress._endless = endlessClears;
+      }
+      syncStarsStorage();
+      renderLevelDots();
+      winStars.textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+      winLabel.textContent = currentLevel.roman + " · " + currentLevel.name + " 已点亮";
+      btnNext.textContent = currentIdx < LEVELS.length - 1 ? "下一张海图 →" : "生成新星图 ∞";
+      winBanner.classList.add("is-show");
+      boardItems.forEach(function (it) {
+        if (it.t === "tgt") {
+          for (var p = 0; p < 18; p++) {
+            var a = (Math.PI * 2 * p) / 18;
+            sparks.push({ x: it.x, y: it.y, vx: Math.cos(a) * (1.2 + Math.random() * 1.4), vy: Math.sin(a) * (1.2 + Math.random() * 1.4), c: it.c, life: 0.9 });
+          }
+        }
+      });
+    }
+  }
+
+  function toggleAt(gx, gy) {
+    if (won) return;
+    var item = boardItems.find(function (it) { return it.x === gx && it.y === gy && (it.t === "mir" || it.t === "spl"); });
+    if (!item) return;
+    item.rot = 1 - item.rot;
+    moves += 1;
+    sfxTick(item.rot);
+    for (var i = 0; i < 6; i++) {
+      var a = Math.random() * Math.PI * 2;
+      sparks.push({ x: gx, y: gy, vx: Math.cos(a) * 0.85, vy: Math.sin(a) * 0.85, c: "gold", life: 0.35 });
+    }
+    recalc(true);
+  }
+
+  /* Canvas metrics */
+  var canvas = document.getElementById("c");
+  var ctx = canvas.getContext("2d");
+  var cw = 800, ch = 460, dpr = 1, cellSize = 60, ox = 0, oy = 0;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(240, canvas.clientWidth || (canvas.parentElement.clientWidth - 24) || 800);
+    ch = Math.max(180, canvas.clientHeight || (canvas.parentElement.clientHeight - 24) || 460);
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cellSize = Math.floor(Math.min((cw - 40) / COLS, (ch - 44) / ROWS));
+    ox = Math.floor((cw - cellSize * COLS) / 2);
+    oy = Math.floor((ch - cellSize * ROWS) / 2);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(resize).observe(canvas.parentElement);
+  }
+
+  function clientToCell(ex, ey) {
+    var r = canvas.getBoundingClientRect();
+    var x = ex - r.left;
+    var y = ey - r.top;
+    var gx = Math.floor((x - ox) / cellSize);
+    var gy = Math.floor((y - oy) / cellSize);
+    if (gx >= 0 && gx < COLS && gy >= 0 && gy < ROWS) return { x: gx, y: gy };
+    return null;
+  }
+
+  canvas.addEventListener("pointermove", function (e) {
+    hoverCell = clientToCell(e.clientX, e.clientY);
+    var rot = hoverCell && boardItems.some(function (it) { return it.x === hoverCell.x && it.y === hoverCell.y && (it.t === "mir" || it.t === "spl"); });
+    canvas.style.cursor = rot ? "pointer" : "default";
+  });
+  canvas.addEventListener("pointerleave", function () { hoverCell = null; });
+  canvas.addEventListener("pointerdown", function (e) {
+    var cell = clientToCell(e.clientX, e.clientY);
+    cursorCell.visible = false;
+    if (cell) toggleAt(cell.x, cell.y);
+  });
+
+  window.addEventListener("keydown", function (e) {
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].indexOf(e.code) !== -1) e.preventDefault();
+    if (e.code === "ArrowRight" || e.code === "KeyD") { cursorCell.x = (cursorCell.x + 1) % COLS; cursorCell.visible = true; }
+    else if (e.code === "ArrowLeft" || e.code === "KeyA") { cursorCell.x = (cursorCell.x + COLS - 1) % COLS; cursorCell.visible = true; }
+    else if (e.code === "ArrowDown" || e.code === "KeyS") { cursorCell.y = (cursorCell.y + 1) % ROWS; cursorCell.visible = true; }
+    else if (e.code === "ArrowUp" || e.code === "KeyW") { cursorCell.y = (cursorCell.y + ROWS - 1) % ROWS; cursorCell.visible = true; }
+    else if (e.code === "Space" || e.code === "Enter") {
+      if (won) nextChart();
+      else toggleAt(cursorCell.x, cursorCell.y);
+    } else if (e.code === "KeyR") {
+      loadLevel(currentIdx, false);
+    } else if (e.code === "KeyM") {
+      muted = !muted;
+      document.getElementById("btn-mute").textContent = muted ? "♪ 静" : "♪ 开";
+    }
+  }, { passive: false });
+
+  function nextChart() {
+    if (currentIdx < LEVELS.length - 1) loadLevel(currentIdx + 1);
+    else loadLevel(LEVELS.length, true);
+  }
+  btnNext.addEventListener("click", nextChart);
+  document.getElementById("btn-reset").addEventListener("click", function () { loadLevel(currentIdx, false); });
+  document.getElementById("btn-mute").addEventListener("click", function () {
+    muted = !muted;
+    this.textContent = muted ? "♪ 静" : "♪ 开";
+  });
+
+  function beamColor(c) {
+    if (isDark) {
+      if (c === "teal") return { main: "#62d6e4", glow: "rgba(98, 214, 228, 0.36)", core: "#e8fcff" };
+      if (c === "coral") return { main: "#f07c62", glow: "rgba(240, 124, 98, 0.38)", core: "#ffefe9" };
+      return { main: "#f3c15f", glow: "rgba(243, 193, 95, 0.38)", core: "#fff9e6" };
+    }
+    if (c === "teal") return { main: "#0d7a8f", glow: "rgba(13, 122, 143, 0.25)", core: "#9cf0fb" };
+    if (c === "coral") return { main: "#c94c2e", glow: "rgba(201, 76, 46, 0.25)", core: "#ffd2c2" };
+    return { main: "#cf8719", glow: "rgba(207, 135, 25, 0.27)", core: "#fff1be" };
+  }
+
+  function cellCenter(gx, gy) {
+    return { x: ox + (gx + 0.5) * cellSize, y: oy + (gy + 0.5) * cellSize };
+  }
+
+  var last = performance.now();
+  function draw(now) {
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    var t = now * 0.001;
+
+    ctx.clearRect(0, 0, cw, ch);
+    var bw = cellSize * COLS, bh = cellSize * ROWS;
+
+    // Drafting plate frame
+    ctx.fillStyle = isDark ? "rgba(8, 20, 29, 0.78)" : "rgba(252, 249, 242, 0.78)";
+    ctx.strokeStyle = isDark ? "rgba(186, 220, 230, 0.24)" : "rgba(16, 33, 46, 0.22)";
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(ox, oy, bw, bh);
+    ctx.strokeRect(ox, oy, bw, bh);
+    ctx.strokeStyle = isDark ? "rgba(186, 220, 230, 0.08)" : "rgba(16, 33, 46, 0.08)";
+    ctx.strokeRect(ox - 6, oy - 6, bw + 12, bh + 12);
+
+    // Subtle astrolabe watermark
+    ctx.beginPath();
+    ctx.arc(ox + bw / 2, oy + bh / 2, Math.min(bw, bh) * 0.42, 0, Math.PI * 2);
+    ctx.strokeStyle = isDark ? "rgba(99,205,219,0.08)" : "rgba(13,92,110,0.07)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Grid lines & subtle dots
+    ctx.strokeStyle = isDark ? "rgba(186, 220, 230, 0.07)" : "rgba(16, 33, 46, 0.075)";
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    for (var gx = 1; gx < COLS; gx++) {
+      ctx.moveTo(ox + gx * cellSize, oy);
+      ctx.lineTo(ox + gx * cellSize, oy + bh);
+    }
+    for (var gy = 1; gy < ROWS; gy++) {
+      ctx.moveTo(ox, oy + gy * cellSize);
+      ctx.lineTo(ox + bw, oy + gy * cellSize);
+    }
+    ctx.stroke();
+
+    // Coordinates around edge
+    ctx.font = '10px "JetBrains Mono", monospace';
+    ctx.fillStyle = isDark ? "rgba(154,186,198,0.42)" : "rgba(56,78,92,0.42)";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (var cx = 0; cx < COLS; cx++) ctx.fillText(String.fromCharCode(65 + cx), ox + (cx + 0.5) * cellSize, oy - 14);
+    for (var cy = 0; cy < ROWS; cy++) ctx.fillText(String(cy + 1), ox - 15, oy + (cy + 0.5) * cellSize);
+
+    // Hover / keyboard cell highlight
+    var focus = cursorCell.visible ? cursorCell : hoverCell;
+    if (focus) {
+      var fx = ox + focus.x * cellSize, fy = oy + focus.y * cellSize;
+      ctx.fillStyle = isDark ? "rgba(99, 205, 219, 0.08)" : "rgba(13, 92, 110, 0.07)";
+      ctx.fillRect(fx + 2, fy + 2, cellSize - 4, cellSize - 4);
+      ctx.strokeStyle = isDark ? "rgba(99, 205, 219, 0.48)" : "rgba(13, 92, 110, 0.45)";
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(fx + 2, fy + 2, cellSize - 4, cellSize - 4);
+    }
+
+    // Optical beams
+    ctx.lineCap = "round";
+    for (var s = 0; s < result.segs.length; s++) {
+      var sg = result.segs[s];
+      var p1 = cellCenter(sg.x1, sg.y1);
+      var p2 = cellCenter(sg.x2, sg.y2);
+      var bc = beamColor(sg.c);
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+      ctx.strokeStyle = bc.glow; ctx.lineWidth = Math.max(9, cellSize * 0.19); ctx.stroke();
+
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+      ctx.strokeStyle = bc.main; ctx.lineWidth = 3.2; ctx.stroke();
+
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+      ctx.setLineDash([6, 12]);
+      ctx.lineDashOffset = -t * 48;
+      ctx.strokeStyle = bc.core; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Reflection node sparks
+    for (var h = 0; h < result.hits.length; h++) {
+      var ht = result.hits[h];
+      var hp = cellCenter(ht.x, ht.y);
+      var hc = beamColor(ht.c);
+      var hr = (ht.big ? 18 : 10) + Math.sin(t * 5 + h) * 1.6;
+      var rg = ctx.createRadialGradient(hp.x, hp.y, 1, hp.x, hp.y, hr);
+      rg.addColorStop(0, hc.core);
+      rg.addColorStop(0.5, hc.glow);
+      rg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.arc(hp.x, hp.y, hr, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Pieces
+    var brass = isDark ? "#d9c296" : "#8b662b";
+    var plateFill = isDark ? "#132938" : "#eae2d2";
+    var ink = isDark ? "#eaf1ef" : "#10212e";
+    for (var i = 0; i < boardItems.length; i++) {
+      var it = boardItems[i];
+      var cp = cellCenter(it.x, it.y);
+      ctx.save();
+      ctx.translate(cp.x, cp.y);
+
+      if (it.t === "wall") {
+        var wr = cellSize * 0.34;
+        ctx.fillStyle = isDark ? "#1a303f" : "#253846";
+        ctx.fillRect(-wr, -wr, wr * 2, wr * 2);
+        ctx.strokeStyle = isDark ? "rgba(186,220,230,0.22)" : "rgba(255,250,240,0.22)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-wr + 4, -wr + 4, (wr - 4) * 2, (wr - 4) * 2);
+        ctx.beginPath();
+        ctx.moveTo(-wr + 5, -wr + 5); ctx.lineTo(wr - 5, wr - 5);
+        ctx.moveTo(wr - 5, -wr + 5); ctx.lineTo(-wr + 5, wr - 5);
+        ctx.stroke();
+      } else if (it.t === "src") {
+        var sc = beamColor(it.c);
+        var ang = (it.dir - 1) * Math.PI * 0.5;
+        ctx.rotate(ang);
+        ctx.fillStyle = plateFill;
+        ctx.strokeStyle = sc.main;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, cellSize * 0.3, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = sc.main;
+        ctx.beginPath();
+        ctx.moveTo(cellSize * 0.12, -cellSize * 0.14);
+        ctx.lineTo(cellSize * 0.37, 0);
+        ctx.lineTo(cellSize * 0.12, cellSize * 0.14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, cellSize * 0.11, 0, Math.PI * 2);
+        ctx.fillStyle = sc.core;
+        ctx.fill();
+      } else if (it.t === "tgt") {
+        var tc = beamColor(it.c);
+        var isLit = !!result.litSet[it.x + "," + it.y];
+        it.glow += ((isLit ? 1 : 0) - it.glow) * Math.min(1, dt * 10);
+        var tr = cellSize * 0.27;
+        ctx.beginPath();
+        ctx.arc(0, 0, tr + 5 + it.glow * 3, 0, Math.PI * 2);
+        ctx.setLineDash([3, 4]);
+        ctx.strokeStyle = tc.main;
+        ctx.globalAlpha = 0.38 + it.glow * 0.55;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+
+        ctx.beginPath();
+        ctx.arc(0, 0, tr, 0, Math.PI * 2);
+        ctx.fillStyle = isLit ? tc.main : plateFill;
+        ctx.strokeStyle = tc.main;
+        ctx.lineWidth = 2.4;
+        ctx.fill(); ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, tr * 0.38, 0, Math.PI * 2);
+        ctx.fillStyle = isLit ? tc.core : tc.main;
+        ctx.fill();
+      } else if (it.t === "flt") {
+        var fc = beamColor(it.c);
+        var fr = cellSize * 0.24;
+        ctx.rotate(Math.PI * 0.25);
+        ctx.fillStyle = fc.glow;
+        ctx.strokeStyle = fc.main;
+        ctx.lineWidth = 2;
+        ctx.fillRect(-fr, -fr, fr * 2, fr * 2);
+        ctx.strokeRect(-fr, -fr, fr * 2, fr * 2);
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = fc.main;
+        ctx.fill();
+      } else if (it.t === "mir" || it.t === "spl") {
+        var targetA = it.rot === 1 ? Math.PI * 0.25 : -Math.PI * 0.25;
+        it.angle += (targetA - it.angle) * Math.min(1, dt * 18);
+        // Clickable brass socket ring
+        ctx.beginPath();
+        ctx.arc(0, 0, cellSize * 0.33, 0, Math.PI * 2);
+        ctx.strokeStyle = isDark ? "rgba(217,194,150,0.22)" : "rgba(139,102,43,0.22)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.rotate(it.angle);
+        var ml = cellSize * 0.32;
+        if (it.t === "mir") {
+          ctx.beginPath(); ctx.moveTo(-ml, 0); ctx.lineTo(ml, 0);
+          ctx.strokeStyle = brass; ctx.lineWidth = 6.5; ctx.lineCap = "round"; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-ml + 2, 0); ctx.lineTo(ml - 2, 0);
+          ctx.strokeStyle = isDark ? "#f2f8fa" : "#fffcf6"; ctx.lineWidth = 2; ctx.stroke();
+        } else {
+          // Half-silvered diamond prism splitter
+          ctx.beginPath();
+          ctx.moveTo(-ml, 0); ctx.lineTo(0, -6.5); ctx.lineTo(ml, 0); ctx.lineTo(0, 6.5);
+          ctx.closePath();
+          ctx.fillStyle = isDark ? "rgba(116, 222, 236, 0.34)" : "rgba(13, 122, 143, 0.22)";
+          ctx.strokeStyle = isDark ? "#8ae4ef" : "#0d5c6e";
+          ctx.lineWidth = 2;
+          ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = ink; ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    // Sparks
+    for (var k = sparks.length - 1; k >= 0; k--) {
+      var sp = sparks[k];
+      sp.x += sp.vx * dt;
+      sp.y += sp.vy * dt;
+      sp.life -= dt;
+      if (sp.life <= 0) { sparks.splice(k, 1); continue; }
+      var pos = cellCenter(sp.x, sp.y);
+      ctx.globalAlpha = Math.max(0, sp.life);
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 2.5 * sp.life + 1, 0, Math.PI * 2);
+      ctx.fillStyle = beamColor(sp.c).main;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  uiStars.textContent = "★ " + totalStars();
+  loadLevel(0);
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
