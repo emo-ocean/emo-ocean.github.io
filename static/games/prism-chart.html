@@ -1,34 +1,39 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>折光海图 · Prism Chart</title>
+<title>Prism Chart · Velvet Astrolabe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root, :root[data-theme="light"] {
-    --bg: #f1ece1;
-    --bg2: #e4dccb;
-    --surface: rgba(252, 249, 242, 0.84);
-    --ink: #10212e;
-    --ink-soft: #3a5261;
-    --ink-muted: #657986;
-    --line: rgba(16, 33, 46, 0.14);
-    --accent: #0d5c6e;
-    --warm: #c2552d;
-    --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
-    --sans: "Plus Jakarta Sans", "PingFang SC", system-ui, sans-serif;
+    --bg: #e4eeff;
+    --bg2: #c6dcff;
+    --surface: #ffffff;
+    --ink: #050f26;
+    --ink-soft: #1d3563;
+    --ink-muted: #4b6798;
+    --border: #050f26;
+    --cobalt: #0d47e1;
+    --cyan: #00d8ff;
+    --crimson: #ff295c;
+    --display: "Anton", "Chakra Petch", Impact, sans-serif;
+    --tech: "Chakra Petch", system-ui, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
   }
   :root[data-theme="dark"] {
-    --bg: #07131b;
-    --bg2: #0c1f2c;
-    --surface: rgba(12, 27, 38, 0.8);
-    --ink: #ebf1ef;
-    --ink-soft: #bdd0d8;
-    --ink-muted: #7c99a8;
-    --line: rgba(186, 220, 230, 0.16);
-    --accent: #63cddb;
-    --warm: #e8925a;
+    --bg: #030b1e;
+    --bg2: #081e4f;
+    --surface: #071638;
+    --ink: #f0f6ff;
+    --ink-soft: #c2d7fa;
+    --ink-muted: #7698cc;
+    --border: rgba(0, 229, 255, 0.55);
+    --cobalt: #155eff;
+    --cyan: #00e5ff;
+    --crimson: #ff2e63;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -38,7 +43,7 @@
     overflow: hidden;
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: var(--tech);
     user-select: none;
     -webkit-user-select: none;
   }
@@ -47,17 +52,19 @@
     flex-direction: column;
     height: 100%;
     width: 100%;
-    background: radial-gradient(circle at 50% 42%, var(--bg) 0%, var(--bg2) 100%);
+    background:
+      linear-gradient(125deg, transparent 0%, transparent 62%, rgba(0, 216, 255, 0.1) 62.2%, rgba(13, 71, 225, 0.12) 76%, transparent 76.2%),
+      radial-gradient(circle at 50% 42%, var(--bg) 0%, var(--bg2) 100%);
   }
   .bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--line);
-    background: var(--surface);
-    backdrop-filter: blur(12px);
+    padding: 10px 16px;
+    border-bottom: 2px solid var(--cyan);
+    background: linear-gradient(90deg, #051336 0%, #0c318c 100%);
+    color: #ffffff;
     flex-shrink: 0;
     flex-wrap: wrap;
   }
@@ -69,57 +76,69 @@
   .title-wrap {
     display: inline-flex;
     align-items: baseline;
-    gap: 9px;
+    gap: 10px;
   }
   .title-wrap b {
-    font-family: var(--serif);
-    font-size: 20px;
-    font-weight: 600;
+    font-family: var(--display);
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #00e5ff;
   }
   .title-wrap span {
     font-family: var(--mono);
     font-size: 11px;
-    color: var(--ink-muted);
-    letter-spacing: 0.08em;
+    color: #cde2ff;
+    letter-spacing: 0.04em;
   }
   .stat {
     font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 700;
+    color: #e8f3ff;
     padding: 5px 11px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
+    transform: skewX(-12deg);
+    background: rgba(3, 11, 30, 0.7);
+    border: 1.5px solid rgba(0, 229, 255, 0.45);
     font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
   }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     height: 30px;
-    padding: 0 11px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink-soft);
+    padding: 0 12px;
+    transform: skewX(-12deg);
+    border: 1.5px solid rgba(0, 229, 255, 0.55);
+    background: rgba(3, 11, 30, 0.72);
+    color: #e8f3ff;
     font-family: var(--mono);
     font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     cursor: pointer;
     text-decoration: none;
-    transition: all 0.2s;
+    transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .btn:hover {
-    color: var(--ink);
-    border-color: var(--accent);
+    background: #00e5ff;
+    color: #030b1e;
+    border-color: #ffffff;
   }
   .btn-primary {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
+    background: #ffffff;
+    color: #040d24;
+    border-color: #00e5ff;
+    box-shadow: 3px 3px 0 #00e5ff;
   }
   .btn-primary:hover {
-    background: var(--warm);
-    border-color: var(--warm);
-    color: #fffaf4;
+    background: var(--crimson);
+    border-color: #ffffff;
+    color: #ffffff;
   }
   body.is-embed .standalone-only { display: none; }
 
@@ -142,65 +161,72 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 10px 14px;
-    border-top: 1px solid var(--line);
+    gap: 7px;
+    padding: 9px 14px;
+    border-top: 2px solid var(--border);
     background: var(--surface);
     flex-shrink: 0;
     overflow-x: auto;
   }
   .lvl-dot {
-    min-width: 30px;
+    min-width: 32px;
     height: 28px;
-    padding: 0 7px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
+    padding: 0 8px;
+    transform: skewX(-12deg);
+    border: 1.5px solid var(--border);
     background: transparent;
-    color: var(--ink-muted);
+    color: var(--ink-soft);
     font-family: var(--mono);
     font-size: 11px;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.16s;
   }
-  .lvl-dot:hover { color: var(--ink); border-color: var(--accent); }
-  .lvl-dot.is-cleared { color: var(--accent); border-color: rgba(13, 92, 110, 0.45); }
+  .lvl-dot:hover { background: var(--cyan); color: #030b1e; border-color: #030b1e; }
+  .lvl-dot.is-cleared { color: var(--cobalt); border-color: var(--cobalt); }
+  :root[data-theme="dark"] .lvl-dot.is-cleared { color: var(--cyan); border-color: var(--cyan); }
   .lvl-dot.is-active {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
+    background: var(--cobalt);
+    color: #ffffff;
+    border-color: var(--cyan);
+    box-shadow: 3px 3px 0 var(--cyan);
   }
   .win-banner {
     position: absolute;
     left: 50%;
     bottom: 18px;
-    transform: translate(-50%, 16px);
+    transform: translate(-50%, 16px) skewX(-10deg);
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 12px 20px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--warm);
-    backdrop-filter: blur(16px);
+    padding: 12px 22px;
+    background: #040d24;
+    color: #ffffff;
+    border: 2px solid var(--cyan);
+    box-shadow: 6px 6px 0 var(--cobalt);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.35s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.25s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     white-space: nowrap;
   }
   .win-banner.is-show {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(-50%, 0) skewX(-10deg);
     pointer-events: auto;
   }
   .win-banner .stars {
-    color: var(--warm);
+    color: #ffd43b;
     letter-spacing: 3px;
     font-size: 15px;
   }
   .win-banner b {
-    font-family: var(--serif);
-    font-size: 19px;
-    font-weight: 600;
+    font-family: var(--display);
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #00e5ff;
   }
   .legend {
     position: absolute;
@@ -208,11 +234,13 @@
     top: 10px;
     font-family: var(--mono);
     font-size: 10.5px;
+    font-weight: 600;
     color: var(--ink-muted);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     pointer-events: none;
   }
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     .legend { display: none; }
     .title-wrap span { display: none; }
   }
@@ -222,28 +250,28 @@
 <div class="shell">
   <div class="bar">
     <div class="row">
-      <a class="btn standalone-only" href="/games/">← 游艺厅</a>
+      <a class="btn standalone-only" href="/games/">← Arcade</a>
       <div class="title-wrap">
-        <b id="ui-name">I · 初芒</b>
-        <span id="ui-note">点击铜镜折射光束至同色航标</span>
+        <b id="ui-name">I · FIRST RAY</b>
+        <span id="ui-note">Rotate reflectors to route beams into matching beacons</span>
       </div>
     </div>
     <div class="row">
-      <span class="stat" id="ui-moves">步数 0 / 目标 2</span>
+      <span class="stat" id="ui-moves">MOVES 0 / PAR 2</span>
       <span class="stat" id="ui-stars">★ 0</span>
-      <button type="button" class="btn" id="btn-reset" title="重置本图 (R)">↻ 重置</button>
-      <button type="button" class="btn" id="btn-mute" title="开关音效 (M)">♪ 开</button>
-      <button type="button" class="btn standalone-only" id="btn-theme" title="切换主题">◐</button>
+      <button type="button" class="btn" id="btn-reset" title="Reset Chart (R)">↻ Reset</button>
+      <button type="button" class="btn" id="btn-mute" title="Toggle Audio (M)">♪ On</button>
+      <button type="button" class="btn standalone-only" id="btn-theme" title="Toggle Mode">◐</button>
     </div>
   </div>
 
   <div class="stage">
-    <div class="legend">／＼ 铜镜可旋转 · ◈ 分光棱镜透射并折转 · ◉ 滤色镜改变光色</div>
+    <div class="legend">／＼ ROTATABLE MIRROR · ◈ BEAM SPLITTER · ◉ WAVELENGTH FILTER</div>
     <canvas id="c"></canvas>
     <div class="win-banner" id="win-banner">
       <span class="stars" id="win-stars">★★★</span>
-      <b id="win-label">航标全亮</b>
-      <button type="button" class="btn btn-primary" id="btn-next">下一张海图 →</button>
+      <b id="win-label">ALL BEACONS LIT</b>
+      <button type="button" class="btn btn-primary" id="btn-next">Next Chart ▸</button>
     </div>
   </div>
 
@@ -300,8 +328,8 @@
     var t = c.currentTime;
     var o = c.createOscillator(), g = c.createGain();
     o.type = "triangle";
-    o.frequency.setValueAtTime(rot === 0 ? 520 : 620, t);
-    o.frequency.exponentialRampToValueAtTime(220, t + 0.06);
+    o.frequency.setValueAtTime(rot === 0 ? 560 : 680, t);
+    o.frequency.exponentialRampToValueAtTime(240, t + 0.055);
     g.gain.setValueAtTime(0.08, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
     o.connect(g).connect(c.destination);
@@ -311,15 +339,15 @@
     var c = getCtx();
     if (!c) return;
     var t = c.currentTime;
-    [392.0, 493.88, 587.33, 783.99].forEach(function (freq, i) {
+    [440.0, 554.37, 659.25, 880.0].forEach(function (freq, i) {
       var o = c.createOscillator(), g = c.createGain();
       o.type = "sine";
-      o.frequency.setValueAtTime(freq, t + i * 0.07);
-      g.gain.setValueAtTime(0.001, t + i * 0.07);
-      g.gain.linearRampToValueAtTime(0.085, t + i * 0.07 + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0007, t + i * 0.07 + 0.9);
+      o.frequency.setValueAtTime(freq, t + i * 0.065);
+      g.gain.setValueAtTime(0.001, t + i * 0.065);
+      g.gain.linearRampToValueAtTime(0.085, t + i * 0.065 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0007, t + i * 0.065 + 0.85);
       o.connect(g).connect(c.destination);
-      o.start(t + i * 0.07); o.stop(t + i * 0.07 + 0.95);
+      o.start(t + i * 0.065); o.stop(t + i * 0.065 + 0.9);
     });
   }
 
@@ -329,10 +357,10 @@
   var COLS = 9, ROWS = 6;
   function reflect(dir, rot) { return rot === 0 ? (dir ^ 1) : (3 - dir); }
 
-  /* 10 handcrafted architectural charts (verified solvable via BFS) */
+  /* 10 handcrafted charts (verified 10/10 solvable with par === optMoves) */
   var LEVELS = [
     {
-      roman: "I", name: "初芒", note: "旋转两面黄铜镜，将金光引入东岸航标", par: 2,
+      roman: "I", name: "FIRST RAY", note: "Pivot two mirrors to guide the golden ray into the eastern beacon", par: 2,
       items: [
         { t: "src", x: 1, y: 1, dir: 1, c: "gold" },
         { t: "mir", x: 5, y: 1, rot: 0 },
@@ -343,7 +371,7 @@
       ]
     },
     {
-      roman: "II", name: "绕礁", note: "避开玄武岩暗柱，折返穿过海峡", par: 4,
+      roman: "II", name: "REEF BYPASS", note: "Route around monolith pillars across the northern strait", par: 4,
       items: [
         { t: "src", x: 0, y: 4, dir: 1, c: "teal" },
         { t: "mir", x: 2, y: 4, rot: 1 },
@@ -356,7 +384,7 @@
       ]
     },
     {
-      roman: "III", name: "分澜", note: "分光棱镜会让光束同时直行与折转", par: 3,
+      roman: "III", name: "BIFURCATION", note: "A half-silvered prism transmits straight and reflects 90°", par: 3,
       items: [
         { t: "src", x: 1, y: 3, dir: 1, c: "gold" },
         { t: "spl", x: 4, y: 3, rot: 1 },
@@ -367,7 +395,7 @@
       ]
     },
     {
-      roman: "IV", name: "移色", note: "滤色镜可将光束转译为目标波长", par: 3,
+      roman: "IV", name: "WAVELENGTH", note: "Chromatic filters shift beam color to match downstream beacons", par: 3,
       items: [
         { t: "src", x: 1, y: 2, dir: 1, c: "gold" },
         { t: "spl", x: 3, y: 2, rot: 1 },
@@ -380,7 +408,7 @@
       ]
     },
     {
-      roman: "V", name: "双灯", note: "两束异色潮光可无碍交错穿越", par: 4,
+      roman: "V", name: "TWIN BEACONS", note: "Perpendicular rays of different wavelengths cross freely", par: 4,
       items: [
         { t: "src", x: 0, y: 1, dir: 1, c: "gold" },
         { t: "src", x: 0, y: 4, dir: 1, c: "teal" },
@@ -395,7 +423,7 @@
       ]
     },
     {
-      roman: "VI", name: "三叉星", note: "一盏灯塔经双棱镜分照三座航标", par: 4,
+      roman: "VI", name: "TRIDENT", note: "Split a single emitter across three aligned beacons", par: 4,
       items: [
         { t: "src", x: 4, y: 5, dir: 0, c: "teal" },
         { t: "spl", x: 4, y: 3, rot: 0 },
@@ -409,7 +437,7 @@
       ]
     },
     {
-      roman: "VII", name: "回廊", note: "沿外廓折行，借同一枚航标透射抵达终点", par: 4,
+      roman: "VII", name: "CLOISTER", note: "Beacons transmit beams onward — sweep the outer perimeter", par: 4,
       items: [
         { t: "src", x: 1, y: 5, dir: 0, c: "gold" },
         { t: "mir", x: 1, y: 1, rot: 1 },
@@ -426,7 +454,7 @@
       ]
     },
     {
-      roman: "VIII", name: "三原潮", note: "金、青、朱三色同归一张海图", par: 3,
+      roman: "VIII", name: "TRIAD", note: "Harmonize gold, cyan, and crimson across one chart", par: 3,
       items: [
         { t: "src", x: 0, y: 2, dir: 1, c: "gold" },
         { t: "spl", x: 2, y: 2, rot: 1 },
@@ -444,7 +472,7 @@
       ]
     },
     {
-      roman: "IX", name: "对镜阵", note: "巧用三重分光，以最少旋动连缀五标", par: 5,
+      roman: "IX", name: "LATTICE", note: "Chain three beam splitters to illuminate all five beacons", par: 5,
       items: [
         { t: "src", x: 0, y: 3, dir: 1, c: "teal" },
         { t: "spl", x: 2, y: 3, rot: 0 },
@@ -464,7 +492,7 @@
       ]
     },
     {
-      roman: "X", name: "天球仪", note: "双灯折射与分光共鸣的终章海图", par: 6,
+      roman: "X", name: "ARMILLARY", note: "Opposing emitters and dual splitters in full resonance", par: 6,
       items: [
         { t: "src", x: 0, y: 0, dir: 1, c: "gold" },
         { t: "src", x: 8, y: 5, dir: 3, c: "teal" },
@@ -536,7 +564,6 @@
         cx = pick.x; cy = pick.y; dir = ndir;
       }
       if (!ok) continue;
-      // Place final target
       var tOpts = [];
       for (var td = 1; td <= 5; td++) {
         var tx = cx + DX[dir] * td, ty = cy + DY[dir] * td;
@@ -556,7 +583,6 @@
       var tgt = { t: "tgt", x: tPick.x, y: tPick.y, c: tgtColor };
       set(tgt); items.push(tgt);
 
-      // Add a couple decorative blocking walls off-path
       var wAdded = 0;
       for (var wTry = 0; wTry < 20 && wAdded < 3; wTry++) {
         var wx = 1 + Math.floor(Math.random() * (COLS - 2));
@@ -567,7 +593,6 @@
         }
       }
 
-      // Scramble at least 2 corners
       var flips = 0;
       corners.forEach(function (c, i) {
         if (i === 0 || i === corners.length - 1 || Math.random() < 0.65) {
@@ -578,7 +603,7 @@
       });
       var test = trace(items);
       if (!test.solved && flips >= 2) {
-        return { roman: "∞", name: "无垠星图", note: "随机生成的海域光路，点亮全部航标即可换图", par: flips, items: items };
+        return { roman: "∞", name: "ENDLESS ASTRAL", note: "Procedurally generated optical chart — clear to generate next", par: flips, items: items };
       }
     }
     return JSON.parse(JSON.stringify(LEVELS[3]));
@@ -659,7 +684,7 @@
   try { progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}") || {}; } catch (_) {}
   var endlessClears = Number(progress._endless || 0) || 0;
 
-  var currentIdx = 0; // 0..9 or 10 for endless
+  var currentIdx = 0;
   var currentLevel = null;
   var boardItems = [];
   var result = { segs: [], hits: [], litSet: {}, solved: false };
@@ -677,6 +702,7 @@
   var winStars = document.getElementById("win-stars");
   var winLabel = document.getElementById("win-label");
   var btnNext = document.getElementById("btn-next");
+  var btnMute = document.getElementById("btn-mute");
   var levelsBar = document.getElementById("levels");
 
   function totalStars() {
@@ -711,7 +737,7 @@
     inf.type = "button";
     inf.className = "lvl-dot" + (currentIdx === LEVELS.length ? " is-active" : "");
     inf.textContent = "∞";
-    inf.title = "无限随机星图";
+    inf.title = "Endless Procedural Chart";
     inf.addEventListener("click", function () { loadLevel(LEVELS.length); });
     levelsBar.appendChild(inf);
   }
@@ -740,7 +766,7 @@
 
   function recalc(allowWin) {
     result = trace(boardItems);
-    uiMoves.textContent = "步数 " + moves + " / 目标 " + currentLevel.par;
+    uiMoves.textContent = "MOVES " + moves + " / PAR " + currentLevel.par;
     if (allowWin && !won && result.solved) {
       won = true;
       sfxWin();
@@ -754,8 +780,8 @@
       syncStarsStorage();
       renderLevelDots();
       winStars.textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
-      winLabel.textContent = currentLevel.roman + " · " + currentLevel.name + " 已点亮";
-      btnNext.textContent = currentIdx < LEVELS.length - 1 ? "下一张海图 →" : "生成新星图 ∞";
+      winLabel.textContent = currentLevel.roman + " · " + currentLevel.name + " CLEARED";
+      btnNext.textContent = currentIdx < LEVELS.length - 1 ? "Next Chart ▸" : "New Chart ∞";
       winBanner.classList.add("is-show");
       boardItems.forEach(function (it) {
         if (it.t === "tgt") {
@@ -777,7 +803,7 @@
     sfxTick(item.rot);
     for (var i = 0; i < 6; i++) {
       var a = Math.random() * Math.PI * 2;
-      sparks.push({ x: gx, y: gy, vx: Math.cos(a) * 0.85, vy: Math.sin(a) * 0.85, c: "gold", life: 0.35 });
+      sparks.push({ x: gx, y: gy, vx: Math.cos(a) * 0.85, vy: Math.sin(a) * 0.85, c: "teal", life: 0.35 });
     }
     recalc(true);
   }
@@ -838,7 +864,7 @@
       loadLevel(currentIdx, false);
     } else if (e.code === "KeyM") {
       muted = !muted;
-      document.getElementById("btn-mute").textContent = muted ? "♪ 静" : "♪ 开";
+      btnMute.textContent = muted ? "♪ Off" : "♪ On";
     }
   }, { passive: false });
 
@@ -848,20 +874,15 @@
   }
   btnNext.addEventListener("click", nextChart);
   document.getElementById("btn-reset").addEventListener("click", function () { loadLevel(currentIdx, false); });
-  document.getElementById("btn-mute").addEventListener("click", function () {
+  btnMute.addEventListener("click", function () {
     muted = !muted;
-    this.textContent = muted ? "♪ 静" : "♪ 开";
+    this.textContent = muted ? "♪ Off" : "♪ On";
   });
 
   function beamColor(c) {
-    if (isDark) {
-      if (c === "teal") return { main: "#62d6e4", glow: "rgba(98, 214, 228, 0.36)", core: "#e8fcff" };
-      if (c === "coral") return { main: "#f07c62", glow: "rgba(240, 124, 98, 0.38)", core: "#ffefe9" };
-      return { main: "#f3c15f", glow: "rgba(243, 193, 95, 0.38)", core: "#fff9e6" };
-    }
-    if (c === "teal") return { main: "#0d7a8f", glow: "rgba(13, 122, 143, 0.25)", core: "#9cf0fb" };
-    if (c === "coral") return { main: "#c94c2e", glow: "rgba(201, 76, 46, 0.25)", core: "#ffd2c2" };
-    return { main: "#cf8719", glow: "rgba(207, 135, 25, 0.27)", core: "#fff1be" };
+    if (c === "teal") return { main: "#00d8ff", glow: "rgba(0, 216, 255, 0.34)", core: "#e8fcff" };
+    if (c === "coral") return { main: "#ff295c", glow: "rgba(255, 41, 92, 0.34)", core: "#ffe6ed" };
+    return { main: "#ffb800", glow: "rgba(255, 184, 0, 0.34)", core: "#fff9db" };
   }
 
   function cellCenter(gx, gy) {
@@ -877,25 +898,30 @@
     ctx.clearRect(0, 0, cw, ch);
     var bw = cellSize * COLS, bh = cellSize * ROWS;
 
-    // Drafting plate frame
-    ctx.fillStyle = isDark ? "rgba(8, 20, 29, 0.78)" : "rgba(252, 249, 242, 0.78)";
-    ctx.strokeStyle = isDark ? "rgba(186, 220, 230, 0.24)" : "rgba(16, 33, 46, 0.22)";
-    ctx.lineWidth = 1.2;
+    // Hard offset Persona blue drop shadow + crisp drafting plate
+    ctx.fillStyle = "#0d47e1";
+    ctx.fillRect(ox + 6, oy + 6, bw, bh);
+
+    ctx.fillStyle = isDark ? "#05122e" : "#ffffff";
+    ctx.strokeStyle = isDark ? "#00e5ff" : "#050f26";
+    ctx.lineWidth = 2;
     ctx.fillRect(ox, oy, bw, bh);
     ctx.strokeRect(ox, oy, bw, bh);
-    ctx.strokeStyle = isDark ? "rgba(186, 220, 230, 0.08)" : "rgba(16, 33, 46, 0.08)";
-    ctx.strokeRect(ox - 6, oy - 6, bw + 12, bh + 12);
 
-    // Subtle astrolabe watermark
+    // Velvet astrolabe watermark
+    ctx.save();
+    ctx.translate(ox + bw / 2, oy + bh / 2);
+    ctx.rotate(t * 0.08);
     ctx.beginPath();
-    ctx.arc(ox + bw / 2, oy + bh / 2, Math.min(bw, bh) * 0.42, 0, Math.PI * 2);
-    ctx.strokeStyle = isDark ? "rgba(99,205,219,0.08)" : "rgba(13,92,110,0.07)";
-    ctx.lineWidth = 1;
+    ctx.arc(0, 0, Math.min(bw, bh) * 0.41, 0, Math.PI * 2);
+    ctx.strokeStyle = isDark ? "rgba(0, 229, 255, 0.1)" : "rgba(13, 71, 225, 0.09)";
+    ctx.lineWidth = 1.2;
     ctx.stroke();
+    ctx.restore();
 
-    // Grid lines & subtle dots
-    ctx.strokeStyle = isDark ? "rgba(186, 220, 230, 0.07)" : "rgba(16, 33, 46, 0.075)";
-    ctx.lineWidth = 0.8;
+    // Grid lines
+    ctx.strokeStyle = isDark ? "rgba(0, 229, 255, 0.1)" : "rgba(13, 71, 225, 0.11)";
+    ctx.lineWidth = 0.9;
     ctx.beginPath();
     for (var gx = 1; gx < COLS; gx++) {
       ctx.moveTo(ox + gx * cellSize, oy);
@@ -907,22 +933,22 @@
     }
     ctx.stroke();
 
-    // Coordinates around edge
-    ctx.font = '10px "JetBrains Mono", monospace';
-    ctx.fillStyle = isDark ? "rgba(154,186,198,0.42)" : "rgba(56,78,92,0.42)";
+    // Coordinates
+    ctx.font = '700 10px "JetBrains Mono", monospace';
+    ctx.fillStyle = isDark ? "rgba(128, 198, 255, 0.58)" : "rgba(13, 71, 225, 0.65)";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    for (var cx = 0; cx < COLS; cx++) ctx.fillText(String.fromCharCode(65 + cx), ox + (cx + 0.5) * cellSize, oy - 14);
-    for (var cy = 0; cy < ROWS; cy++) ctx.fillText(String(cy + 1), ox - 15, oy + (cy + 0.5) * cellSize);
+    for (var cx = 0; cx < COLS; cx++) ctx.fillText(String.fromCharCode(65 + cx), ox + (cx + 0.5) * cellSize, oy - 13);
+    for (var cy = 0; cy < ROWS; cy++) ctx.fillText(String(cy + 1), ox - 14, oy + (cy + 0.5) * cellSize);
 
-    // Hover / keyboard cell highlight
+    // Hover / keyboard reticle
     var focus = cursorCell.visible ? cursorCell : hoverCell;
     if (focus) {
       var fx = ox + focus.x * cellSize, fy = oy + focus.y * cellSize;
-      ctx.fillStyle = isDark ? "rgba(99, 205, 219, 0.08)" : "rgba(13, 92, 110, 0.07)";
+      ctx.fillStyle = "rgba(0, 216, 255, 0.13)";
       ctx.fillRect(fx + 2, fy + 2, cellSize - 4, cellSize - 4);
-      ctx.strokeStyle = isDark ? "rgba(99, 205, 219, 0.48)" : "rgba(13, 92, 110, 0.45)";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "#00d8ff";
+      ctx.lineWidth = 1.6;
       ctx.strokeRect(fx + 2, fy + 2, cellSize - 4, cellSize - 4);
     }
 
@@ -934,14 +960,14 @@
       var p2 = cellCenter(sg.x2, sg.y2);
       var bc = beamColor(sg.c);
       ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
-      ctx.strokeStyle = bc.glow; ctx.lineWidth = Math.max(9, cellSize * 0.19); ctx.stroke();
+      ctx.strokeStyle = bc.glow; ctx.lineWidth = Math.max(9, cellSize * 0.2); ctx.stroke();
 
       ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
-      ctx.strokeStyle = bc.main; ctx.lineWidth = 3.2; ctx.stroke();
+      ctx.strokeStyle = bc.main; ctx.lineWidth = 3.4; ctx.stroke();
 
       ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
-      ctx.setLineDash([6, 12]);
-      ctx.lineDashOffset = -t * 48;
+      ctx.setLineDash([7, 11]);
+      ctx.lineDashOffset = -t * 54;
       ctx.strokeStyle = bc.core; ctx.lineWidth = 1.4; ctx.stroke();
       ctx.setLineDash([]);
     }
@@ -951,7 +977,7 @@
       var ht = result.hits[h];
       var hp = cellCenter(ht.x, ht.y);
       var hc = beamColor(ht.c);
-      var hr = (ht.big ? 18 : 10) + Math.sin(t * 5 + h) * 1.6;
+      var hr = (ht.big ? 19 : 11) + Math.sin(t * 5.5 + h) * 1.6;
       var rg = ctx.createRadialGradient(hp.x, hp.y, 1, hp.x, hp.y, hr);
       rg.addColorStop(0, hc.core);
       rg.addColorStop(0.5, hc.glow);
@@ -961,9 +987,9 @@
     }
 
     // Pieces
-    var brass = isDark ? "#d9c296" : "#8b662b";
-    var plateFill = isDark ? "#132938" : "#eae2d2";
-    var ink = isDark ? "#eaf1ef" : "#10212e";
+    var metal = isDark ? "#7ad9ff" : "#0d47e1";
+    var plateFill = isDark ? "#0a2150" : "#eaf2ff";
+    var ink = isDark ? "#ffffff" : "#050f26";
     for (var i = 0; i < boardItems.length; i++) {
       var it = boardItems[i];
       var cp = cellCenter(it.x, it.y);
@@ -972,11 +998,13 @@
 
       if (it.t === "wall") {
         var wr = cellSize * 0.34;
-        ctx.fillStyle = isDark ? "#1a303f" : "#253846";
+        ctx.fillStyle = "#061433";
         ctx.fillRect(-wr, -wr, wr * 2, wr * 2);
-        ctx.strokeStyle = isDark ? "rgba(186,220,230,0.22)" : "rgba(255,250,240,0.22)";
+        ctx.strokeStyle = "#155eff";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(-wr, -wr, wr * 2, wr * 2);
+        ctx.strokeStyle = "rgba(0, 229, 255, 0.35)";
         ctx.lineWidth = 1;
-        ctx.strokeRect(-wr + 4, -wr + 4, (wr - 4) * 2, (wr - 4) * 2);
         ctx.beginPath();
         ctx.moveTo(-wr + 5, -wr + 5); ctx.lineTo(wr - 5, wr - 5);
         ctx.moveTo(wr - 5, -wr + 5); ctx.lineTo(-wr + 5, wr - 5);
@@ -985,17 +1013,17 @@
         var sc = beamColor(it.c);
         var ang = (it.dir - 1) * Math.PI * 0.5;
         ctx.rotate(ang);
-        ctx.fillStyle = plateFill;
+        ctx.fillStyle = "#040d24";
         ctx.strokeStyle = sc.main;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
         ctx.arc(0, 0, cellSize * 0.3, 0, Math.PI * 2);
         ctx.fill(); ctx.stroke();
         ctx.fillStyle = sc.main;
         ctx.beginPath();
-        ctx.moveTo(cellSize * 0.12, -cellSize * 0.14);
-        ctx.lineTo(cellSize * 0.37, 0);
-        ctx.lineTo(cellSize * 0.12, cellSize * 0.14);
+        ctx.moveTo(cellSize * 0.12, -cellSize * 0.15);
+        ctx.lineTo(cellSize * 0.38, 0);
+        ctx.lineTo(cellSize * 0.12, cellSize * 0.15);
         ctx.closePath();
         ctx.fill();
         ctx.beginPath();
@@ -1011,8 +1039,8 @@
         ctx.arc(0, 0, tr + 5 + it.glow * 3, 0, Math.PI * 2);
         ctx.setLineDash([3, 4]);
         ctx.strokeStyle = tc.main;
-        ctx.globalAlpha = 0.38 + it.glow * 0.55;
-        ctx.lineWidth = 1.2;
+        ctx.globalAlpha = 0.42 + it.glow * 0.55;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.globalAlpha = 1;
@@ -1044,27 +1072,25 @@
       } else if (it.t === "mir" || it.t === "spl") {
         var targetA = it.rot === 1 ? Math.PI * 0.25 : -Math.PI * 0.25;
         it.angle += (targetA - it.angle) * Math.min(1, dt * 18);
-        // Clickable brass socket ring
         ctx.beginPath();
         ctx.arc(0, 0, cellSize * 0.33, 0, Math.PI * 2);
-        ctx.strokeStyle = isDark ? "rgba(217,194,150,0.22)" : "rgba(139,102,43,0.22)";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = isDark ? "rgba(0, 229, 255, 0.24)" : "rgba(13, 71, 225, 0.24)";
+        ctx.lineWidth = 1.1;
         ctx.stroke();
 
         ctx.rotate(it.angle);
         var ml = cellSize * 0.32;
         if (it.t === "mir") {
           ctx.beginPath(); ctx.moveTo(-ml, 0); ctx.lineTo(ml, 0);
-          ctx.strokeStyle = brass; ctx.lineWidth = 6.5; ctx.lineCap = "round"; ctx.stroke();
+          ctx.strokeStyle = metal; ctx.lineWidth = 6.8; ctx.lineCap = "round"; ctx.stroke();
           ctx.beginPath(); ctx.moveTo(-ml + 2, 0); ctx.lineTo(ml - 2, 0);
-          ctx.strokeStyle = isDark ? "#f2f8fa" : "#fffcf6"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.2; ctx.stroke();
         } else {
-          // Half-silvered diamond prism splitter
           ctx.beginPath();
-          ctx.moveTo(-ml, 0); ctx.lineTo(0, -6.5); ctx.lineTo(ml, 0); ctx.lineTo(0, 6.5);
+          ctx.moveTo(-ml, 0); ctx.lineTo(0, -6.8); ctx.lineTo(ml, 0); ctx.lineTo(0, 6.8);
           ctx.closePath();
-          ctx.fillStyle = isDark ? "rgba(116, 222, 236, 0.34)" : "rgba(13, 122, 143, 0.22)";
-          ctx.strokeStyle = isDark ? "#8ae4ef" : "#0d5c6e";
+          ctx.fillStyle = "rgba(0, 216, 255, 0.28)";
+          ctx.strokeStyle = "#00d8ff";
           ctx.lineWidth = 2;
           ctx.fill(); ctx.stroke();
           ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
