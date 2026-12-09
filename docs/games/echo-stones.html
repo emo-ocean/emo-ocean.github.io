@@ -1,40 +1,45 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>回声石阵 · Echo Stones</title>
+<title>Echo Stones · Velvet Arcana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root, :root[data-theme="light"] {
-    --bg: #f1ece1;
-    --bg2: #e3dbca;
-    --surface: rgba(252, 249, 242, 0.86);
-    --board: #dcd2bf;
-    --slot: rgba(16, 33, 46, 0.068);
-    --ink: #10212e;
-    --ink-soft: #364e5e;
-    --ink-muted: #627785;
-    --line: rgba(16, 33, 46, 0.14);
-    --accent: #0d5c6e;
-    --warm: #c2552d;
-    --gold: #c7912a;
-    --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
-    --sans: "Plus Jakarta Sans", "PingFang SC", system-ui, sans-serif;
+    --bg: #e5efff;
+    --bg2: #c4dbff;
+    --surface: #ffffff;
+    --board: #061539;
+    --slot: rgba(0, 216, 255, 0.08);
+    --ink: #050f26;
+    --ink-soft: #1b3461;
+    --ink-muted: #4a6696;
+    --border: #050f26;
+    --cobalt: #0d47e1;
+    --cyan: #00d8ff;
+    --crimson: #ff295c;
+    --gold: #ffd43b;
+    --display: "Anton", "Chakra Petch", Impact, sans-serif;
+    --tech: "Chakra Petch", system-ui, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
   }
   :root[data-theme="dark"] {
-    --bg: #07131b;
-    --bg2: #0c1f2b;
-    --surface: rgba(12, 27, 38, 0.84);
-    --board: #0b1b26;
-    --slot: rgba(186, 220, 230, 0.065);
-    --ink: #ebf1ef;
-    --ink-soft: #bfd0d8;
-    --ink-muted: #7c98a7;
-    --line: rgba(186, 220, 230, 0.16);
-    --accent: #63cddb;
-    --warm: #e8925a;
-    --gold: #f0c469;
+    --bg: #030b1e;
+    --bg2: #081e4f;
+    --surface: #071638;
+    --board: #040e26;
+    --slot: rgba(0, 229, 255, 0.075);
+    --ink: #f0f6ff;
+    --ink-soft: #c2d7fa;
+    --ink-muted: #7698cc;
+    --border: rgba(0, 229, 255, 0.55);
+    --cobalt: #155eff;
+    --cyan: #00e5ff;
+    --crimson: #ff2e63;
+    --gold: #ffd43b;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -42,9 +47,11 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: radial-gradient(circle at 50% 35%, var(--bg), var(--bg2));
+    background:
+      linear-gradient(128deg, transparent 0%, transparent 60%, rgba(0, 216, 255, 0.11) 60.2%, rgba(13, 71, 225, 0.14) 74%, transparent 74.2%),
+      radial-gradient(circle at 50% 35%, var(--bg), var(--bg2));
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: var(--tech);
     user-select: none;
     -webkit-user-select: none;
     touch-action: none;
@@ -55,11 +62,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    padding: 14px;
+    gap: 11px;
+    padding: 12px;
   }
   .top {
-    width: min(412px, 92vw);
+    width: min(420px, 92vw);
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -67,46 +74,61 @@
   }
   .brand h1 {
     margin: 0;
-    font-family: var(--serif);
-    font-size: clamp(26px, 4vw, 34px);
-    font-weight: 600;
-    line-height: 1;
+    font-family: var(--display);
+    font-size: clamp(28px, 4.5vw, 38px);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 0.96;
   }
   .brand span {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 13.5px;
-    color: var(--ink-muted);
+    display: inline-block;
+    margin-top: 3px;
+    padding: 1px 8px;
+    background: #040d24;
+    color: #00e5ff;
+    transform: skewX(-12deg);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
   .scores {
     display: inline-flex;
     gap: 8px;
   }
   .sbox {
-    min-width: 74px;
+    min-width: 78px;
     padding: 6px 12px;
-    border-radius: 12px;
-    background: var(--surface);
-    border: 1px solid var(--line);
+    transform: skewX(-10deg);
+    background: #040d24;
+    color: #ffffff;
+    border: 1.5px solid var(--cyan);
+    box-shadow: 3px 3px 0 var(--cobalt);
     text-align: right;
   }
   .sbox small {
     display: block;
     font-family: var(--mono);
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--ink-muted);
+    color: #00e5ff;
   }
   .sbox b {
-    font-family: var(--serif);
+    font-family: var(--display);
     font-size: 22px;
-    font-weight: 600;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.04em;
     line-height: 1.05;
     font-variant-numeric: tabular-nums;
   }
   .controls {
-    width: min(412px, 92vw);
+    width: min(420px, 92vw);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -118,41 +140,47 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    height: 31px;
+    height: 30px;
     padding: 0 11px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
+    transform: skewX(-12deg);
+    border: 1.5px solid var(--border);
     background: var(--surface);
-    color: var(--ink-soft);
+    color: var(--ink);
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     cursor: pointer;
     text-decoration: none;
-    transition: all 0.2s;
+    transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .btn:hover:not(:disabled) { color: var(--ink); border-color: var(--accent); }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn:hover:not(:disabled) {
+    background: var(--cyan);
+    color: #030b1e;
+    border-color: #030b1e;
+  }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
   .btn-swap.is-ready {
+    background: #040d24;
     border-color: var(--gold);
-    color: var(--ink);
+    color: var(--gold);
   }
   .btn-swap.is-armed {
     background: var(--gold);
-    border-color: var(--gold);
-    color: #16120a;
-    font-weight: 600;
+    border-color: #040d24;
+    color: #040d24;
   }
   body.is-embed .standalone-only { display: none; }
 
   .board-wrap {
     position: relative;
-    width: min(412px, 92vw, 60vh);
+    width: min(420px, 92vw, 60vh);
     aspect-ratio: 1 / 1;
     padding: 10px;
-    border-radius: 20px;
     background: var(--board);
-    border: 1px solid var(--line);
-    box-shadow: inset 0 2px 10px rgba(16, 33, 46, 0.08), 0 18px 46px -22px rgba(16, 33, 46, 0.35);
+    border: 2px solid var(--cyan);
+    box-shadow: 7px 7px 0 var(--cobalt);
   }
   .grid-bg {
     display: grid;
@@ -163,9 +191,8 @@
     height: 100%;
   }
   .slot {
-    border-radius: 12px;
     background: var(--slot);
-    border: 1px solid rgba(128, 144, 152, 0.08);
+    border: 1px solid rgba(0, 229, 255, 0.16);
   }
   .tiles {
     position: absolute;
@@ -176,15 +203,13 @@
     position: absolute;
     top: 0;
     left: 0;
-    border-radius: 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1px;
-    transition: transform 0.13s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 5px 14px -8px rgba(10, 22, 32, 0.38);
+    gap: 2px;
+    transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
     overflow: hidden;
   }
   .board-wrap.swap-mode .tile {
@@ -192,40 +217,45 @@
     cursor: pointer;
   }
   .tile.is-picked {
-    outline: 2.5px solid var(--gold);
+    outline: 3px solid var(--gold);
     outline-offset: 2px;
     z-index: 6 !important;
   }
+  .tile .arc-roman {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    opacity: 0.85;
+  }
   .tile .han {
-    font-family: var(--serif);
-    font-size: clamp(19px, 3.6vw, 27px);
-    font-weight: 600;
+    font-family: var(--display);
+    font-size: clamp(14px, 2.7vw, 19px);
+    font-style: italic;
+    letter-spacing: 0.05em;
     line-height: 1;
+    text-transform: uppercase;
   }
   .tile .num {
     font-family: var(--mono);
-    font-size: clamp(10px, 1.5vw, 11.5px);
-    opacity: 0.76;
-    letter-spacing: 0.04em;
+    font-size: clamp(10px, 1.5vw, 11px);
+    font-weight: 700;
+    opacity: 0.82;
     font-variant-numeric: tabular-nums;
   }
-  .tile.is-kintsugi::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 64 L34 52 L58 26 L100 18 M34 52 L48 78 L86 100' fill='none' stroke='%23f4cf7a' stroke-width='1.8' stroke-opacity='0.78'/%3E%3C/svg%3E");
-    background-size: cover;
-    pointer-events: none;
+  .tile.is-kintsugi {
+    border-color: var(--gold);
+    box-shadow: inset 0 0 16px rgba(255, 212, 59, 0.32);
   }
   .tile-pop {
-    animation: pop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: pop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .tile-new {
-    animation: spawn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: spawn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
   }
   @keyframes pop {
     0% { scale: 0.88; }
-    55% { scale: 1.11; }
+    55% { scale: 1.12; }
     100% { scale: 1; }
   }
   @keyframes spawn {
@@ -244,49 +274,60 @@
     position: absolute;
     inset: 0;
     z-index: 20;
-    border-radius: 20px;
-    background: var(--surface);
-    backdrop-filter: blur(10px);
+    background: rgba(4, 13, 36, 0.92);
+    color: #ffffff;
+    backdrop-filter: blur(8px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
     padding: 20px;
     text-align: center;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.35s, visibility 0.35s;
+    transition: opacity 0.25s, visibility 0.25s;
   }
   .board-mask.is-show { opacity: 1; visibility: visible; }
   .board-mask h2 {
     margin: 0;
-    font-family: var(--serif);
-    font-size: 34px;
-    font-weight: 600;
+    font-family: var(--display);
+    font-size: 38px;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #00e5ff;
   }
   .board-mask p {
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     font-size: 13.5px;
-    color: var(--ink-soft);
+    color: #d6e7ff;
   }
   .cta {
     padding: 9px 22px;
-    border-radius: 999px;
-    border: none;
-    background: var(--ink);
-    color: var(--bg);
-    font-size: 13.5px;
+    transform: skewX(-12deg);
+    border: 2px solid #00e5ff;
+    background: #ffffff;
+    color: #040d24;
+    font-family: var(--tech);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: all 0.16s;
   }
-  .cta:hover { background: var(--warm); color: #fffaf4; }
+  .cta:hover { background: var(--crimson); border-color: #ffffff; color: #ffffff; }
   .status-line {
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     color: var(--ink-muted);
     min-height: 16px;
     text-align: center;
+    text-transform: uppercase;
   }
 </style>
 </head>
@@ -294,8 +335,8 @@
 <div class="wrap">
   <div class="top">
     <div class="brand">
-      <h1>回声石阵</h1>
-      <span>Echo Stones · Kintsugi</span>
+      <h1>Echo Stones</h1>
+      <span>Velvet Arcana Synthesis</span>
     </div>
     <div class="scores">
       <div class="sbox"><small>Score</small><b id="ui-score">0</b></div>
@@ -305,14 +346,14 @@
 
   <div class="controls">
     <div style="display:inline-flex;gap:6px;">
-      <a class="btn standalone-only" href="/games/">← 游艺厅</a>
-      <button type="button" class="btn btn-swap" id="btn-swap" disabled>✦ 金缮换位 (0/10)</button>
+      <a class="btn standalone-only" href="/games/">← Arcade</a>
+      <button type="button" class="btn btn-swap" id="btn-swap" disabled>✦ Shift (0/10)</button>
     </div>
     <div style="display:inline-flex;gap:6px;">
-      <button type="button" class="btn" id="btn-undo" title="撤销一步 (Z)" disabled>↶ 撤销</button>
-      <button type="button" class="btn" id="btn-mute" title="开关音效 (M)">♪ 开</button>
-      <button type="button" class="btn" id="btn-new" title="新开一局 (R)">↻ 新局</button>
-      <button type="button" class="btn standalone-only" id="btn-theme" title="切换昼夜">◐</button>
+      <button type="button" class="btn" id="btn-undo" title="Undo Move (Z)" disabled>↶ Undo</button>
+      <button type="button" class="btn" id="btn-mute" title="Toggle Audio (M)">♪ On</button>
+      <button type="button" class="btn" id="btn-new" title="New Run (R)">↻ New</button>
+      <button type="button" class="btn standalone-only" id="btn-theme" title="Toggle Mode">◐</button>
     </div>
   </div>
 
@@ -321,16 +362,16 @@
     <div class="tiles" id="tiles"></div>
     <canvas id="fx"></canvas>
     <div class="board-mask" id="mask">
-      <h2 id="mask-title">终成沧溟</h2>
-      <p id="mask-desc">已合得 2048 沧溟瓷印。</p>
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="cta" id="mask-cont" style="display:none;">继续无尽合成</button>
-        <button type="button" class="cta" id="mask-retry">再开一局</button>
+      <h2 id="mask-title">THE WORLD</h2>
+      <p id="mask-desc">Arcana XXI — 2048 synthesized!</p>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="cta" id="mask-cont" style="display:none;">Endless Mode</button>
+        <button type="button" class="cta" id="mask-retry">New Run</button>
       </div>
     </div>
   </div>
 
-  <div class="status-line" id="status">方向键 / WASD 或滑动屏幕合成；每合瓷 10 次获 1 枚金缮换位印。</div>
+  <div class="status-line" id="status">ARROWS / WASD OR SWIPE TO FUSE · EVERY 10 FUSIONS GRANTS 1 ARCANA SHIFT</div>
 </div>
 
 <script>
@@ -366,20 +407,20 @@
     applyTheme(next);
   });
 
-  /* Ceramic glaze palette (calibrated light/dark contrast) */
+  /* Velvet Major Arcana Palette */
   var TIERS = {
-    2:    { han: "露", l: ["#f9f5ec", "#233947"], d: ["#142937", "#dce8ec"] },
-    4:    { han: "泉", l: ["#e8eee9", "#183745"], d: ["#183647", "#e6f2f5"] },
-    8:    { han: "溪", l: ["#c6dde0", "#0e313e"], d: ["#184b5d", "#eef8fa"] },
-    16:   { han: "潮", l: ["#8ebdc4", "#0a2834"], d: ["#176478", "#f4fbfc"] },
-    32:   { han: "澜", l: ["#3f8b99", "#f8f6f0"], d: ["#1f7f93", "#fafdfe"] },
-    64:   { han: "沧", l: ["#166274", "#fbf8f1"], d: ["#3297a8", "#071821"] },
-    128:  { han: "渊", l: ["#0e4152", "#f6efe1"], d: ["#c67747", "#fffaf3"] },
-    256:  { han: "曜", l: ["#cf7a4c", "#fffaf3"], d: ["#d98a4a", "#170e07"] },
-    512:  { han: "汐", l: ["#b8512b", "#fffaf3"], d: ["#df9f44", "#181105"] },
-    1024: { han: "穹", l: ["#9b6f1e", "#fffaf0"], d: ["#ecc05f", "#171105"], kin: true },
-    2048: { han: "沧溟", l: ["#13232e", "#f6d586"], d: ["#0a161f", "#f7d787"], kin: true },
-    4096: { han: "星海", l: ["#1c1926", "#f7e2a8"], d: ["#161f2c", "#fae6b2"], kin: true }
+    2:    { rom: "0",   arc: "FOOL",       bg: "#eef5ff", fg: "#061844" },
+    4:    { rom: "I",   arc: "MAGICIAN",   bg: "#cbe2ff", fg: "#061844" },
+    8:    { rom: "II",  arc: "PRIESTESS",  bg: "#63c8ff", fg: "#04102b" },
+    16:   { rom: "III", arc: "EMPRESS",    bg: "#00e5ff", fg: "#030b1e" },
+    32:   { rom: "IV",  arc: "EMPEROR",    bg: "#1d6fff", fg: "#ffffff" },
+    64:   { rom: "V",   arc: "HIEROPHANT", bg: "#0d47e1", fg: "#ffffff" },
+    128:  { rom: "VI",  arc: "LOVERS",     bg: "#2636b8", fg: "#00e5ff" },
+    256:  { rom: "VII", arc: "CHARIOT",    bg: "#ff295c", fg: "#ffffff" },
+    512:  { rom: "X",   arc: "FORTUNE",    bg: "#c71748", fg: "#ffd43b" },
+    1024: { rom: "XX",  arc: "JUDGEMENT",  bg: "#ffd43b", fg: "#040d24", kin: true },
+    2048: { rom: "XXI", arc: "THE WORLD",  bg: "#040b1d", fg: "#00e5ff", kin: true },
+    4096: { rom: "∞",   arc: "UNIVERSE",   bg: "#090420", fg: "#ffd43b", kin: true }
   };
   function tierFor(v) { return TIERS[v] || TIERS[4096]; }
 
@@ -403,24 +444,23 @@
     o.frequency.setValueAtTime(SCALE[exp], t);
     g.gain.setValueAtTime(0.001, t);
     g.gain.linearRampToValueAtTime(0.095, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0007, t + 0.46);
+    g.gain.exponentialRampToValueAtTime(0.0007, t + 0.42);
     o.connect(g).connect(c.destination);
-    o.start(t); o.stop(t + 0.48);
+    o.start(t); o.stop(t + 0.45);
   }
   function sfxSlide() {
     var c = getCtx(); if (!c) return;
     var t = c.currentTime;
     var o = c.createOscillator(), g = c.createGain();
     o.type = "triangle";
-    o.frequency.setValueAtTime(170, t);
-    o.frequency.exponentialRampToValueAtTime(125, t + 0.045);
+    o.frequency.setValueAtTime(190, t);
+    o.frequency.exponentialRampToValueAtTime(135, t + 0.04);
     g.gain.setValueAtTime(0.028, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
     o.connect(g).connect(c.destination);
     o.start(t); o.stop(t + 0.06);
   }
 
-  /* Build 16 ceramic slots */
   var bg = document.getElementById("grid-bg");
   for (var i = 0; i < 16; i++) {
     var d = document.createElement("div");
@@ -437,6 +477,7 @@
   var btnSwap = document.getElementById("btn-swap");
   var btnUndo = document.getElementById("btn-undo");
   var btnNew = document.getElementById("btn-new");
+  var btnMute = document.getElementById("btn-mute");
   var statusEl = document.getElementById("status");
   var mask = document.getElementById("mask");
   var maskTitle = document.getElementById("mask-title");
@@ -448,8 +489,8 @@
   var domMap = {};
   var score = 0;
   var best = Number(localStorage.getItem(STORAGE_KEY) || 0) || 0;
-  var mergeCharge = 0; // 0..10
-  var swaps = 0;       // max 2
+  var mergeCharge = 0;
+  var swaps = 0;
   var swapArmed = false;
   var pickedCell = null;
   var wonShown = false;
@@ -484,10 +525,10 @@
     var m = boardMetrics();
     var cx = 10 + c * (m.size + m.gap) + m.size / 2;
     var cy = 10 + r * (m.size + m.gap) + m.size / 2;
-    for (var i = 0; i < 12; i++) {
-      var a = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
-      var sp = 45 + Math.random() * 90;
-      sparks.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, rad: 1.8 + Math.random() * 2, life: 0.45 + Math.random() * 0.2, col: color });
+    for (var i = 0; i < 11; i++) {
+      var a = (Math.PI * 2 * i) / 11 + Math.random() * 0.4;
+      var sp = 55 + Math.random() * 95;
+      sparks.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, rad: 3 + Math.random() * 2.5, life: 0.42 + Math.random() * 0.18, col: color });
     }
   }
 
@@ -565,13 +606,13 @@
     btnSwap.classList.toggle("is-ready", swaps > 0 && !swapArmed);
     btnSwap.classList.toggle("is-armed", swapArmed);
     btnSwap.textContent = swaps > 0
-      ? (swapArmed ? "✦ 取消换位" : "✦ 金缮换位 ×" + swaps)
-      : "✦ 金缮换位 (" + mergeCharge + "/10)";
+      ? (swapArmed ? "✦ Cancel Shift" : "✦ Shift ×" + swaps)
+      : "✦ Shift (" + mergeCharge + "/10)";
     boardWrap.classList.toggle("swap-mode", swapArmed);
     if (swapArmed) {
-      statusEl.textContent = pickedCell ? "请点击第二枚潮石完成对调。" : "换位模式：依次点击盘面上任意两枚潮石。";
+      statusEl.textContent = pickedCell ? "SELECT SECOND ARCANA SLAB TO SWAP." : "ARCANA SHIFT ACTIVE: CLICK ANY TWO TILES ON THE BOARD.";
     } else {
-      statusEl.textContent = "方向键 / WASD 或滑动屏幕合成；每合瓷 10 次获 1 枚金缮换位印。";
+      statusEl.textContent = "ARROWS / WASD OR SWIPE TO FUSE · EVERY 10 FUSIONS GRANTS 1 ARCANA SHIFT";
     }
   }
 
@@ -587,26 +628,27 @@
         if (!el) {
           el = document.createElement("div");
           el.className = "tile" + (tile.fresh ? " tile-new" : "");
-          el.innerHTML = '<span class="han"></span><span class="num"></span>';
+          el.innerHTML = '<span class="arc-roman"></span><span class="han"></span><span class="num"></span>';
           tilesLayer.appendChild(el);
           domMap[tile.id] = el;
         }
         el.dataset.r = r;
         el.dataset.c = c;
         var tier = tierFor(tile.v);
-        var pair = isDark ? tier.d : tier.l;
         el.style.width = m.size + "px";
         el.style.height = m.size + "px";
-        el.style.background = pair[0];
-        el.style.color = pair[1];
+        el.style.background = tier.bg;
+        el.style.color = tier.fg;
         el.style.zIndex = tile.merged ? 4 : 2;
         el.style.transform = "translate(" + (c * (m.size + m.gap)) + "px," + (r * (m.size + m.gap)) + "px)";
         el.classList.toggle("is-kintsugi", !!tier.kin);
         el.classList.toggle("is-picked", !!(pickedCell && pickedCell[0] === r && pickedCell[1] === c));
-        var hanEl = el.firstElementChild;
-        hanEl.textContent = tier.han;
-        hanEl.style.fontSize = tier.han.length > 1 ? "clamp(15px, 2.7vw, 20px)" : "clamp(20px, 3.6vw, 27px)";
-        el.lastElementChild.textContent = tile.v;
+        var kids = el.children;
+        if (kids.length >= 3) {
+          kids[0].textContent = tier.rom;
+          kids[1].textContent = tier.arc;
+          kids[2].textContent = tile.v;
+        }
         if (tile.merged) {
           el.classList.remove("tile-pop");
           void el.offsetWidth;
@@ -625,7 +667,6 @@
   }
 
   function move(dir) {
-    // dir: 0=up, 1=right, 2=down, 3=left
     if (over || swapArmed) return;
     getCtx();
     var snap = snapshot();
@@ -657,7 +698,7 @@
           mergesThisTurn += 1;
           if (nv > maxMerged) maxMerged = nv;
           if (nv === 2048) reached2048 = true;
-          burst(targetCoord[0], targetCoord[1], nv >= 256 ? "#f3c76e" : (isDark ? "#63cddb" : "#c2552d"));
+          burst(targetCoord[0], targetCoord[1], nv >= 256 ? "#ffd43b" : "#00e5ff");
           j++;
         } else {
           out.push(list[j]);
@@ -696,19 +737,19 @@
 
     if (reached2048 && !wonShown) {
       wonShown = true;
-      maskTitle.textContent = "终成沧溟";
-      maskDesc.textContent = "你已合成 2048「沧溟」金缮印记。";
+      maskTitle.textContent = "XXI · THE WORLD";
+      maskDesc.textContent = "You synthesized Arcana 2048!";
       maskCont.style.display = "inline-block";
       mask.classList.add("is-show");
     } else if (!canMove() && swaps === 0) {
       over = true;
-      maskTitle.textContent = "石阵已满";
-      maskDesc.textContent = "本局止步 " + score + " 分。";
+      maskTitle.textContent = "ARCANA SEALED";
+      maskDesc.textContent = "Final Score: " + score + " PTS";
       maskCont.style.display = "none";
       mask.classList.add("is-show");
       updateUi();
     } else if (!canMove() && swaps > 0) {
-      statusEl.textContent = "盘面无路可滑，可点击「金缮换位」破局！";
+      statusEl.textContent = "NO SLIDES LEFT — ACTIVATE ARCANA SHIFT TO BREAK DEADLOCK!";
     }
   }
 
@@ -731,8 +772,8 @@
       var tmp = grid[pickedCell[0]][pickedCell[1]];
       grid[pickedCell[0]][pickedCell[1]] = grid[r][c];
       grid[r][c] = tmp;
-      burst(pickedCell[0], pickedCell[1], "#f3c76e");
-      burst(r, c, "#f3c76e");
+      burst(pickedCell[0], pickedCell[1], "#ffd43b");
+      burst(r, c, "#ffd43b");
       swaps -= 1;
       swapArmed = false;
       pickedCell = null;
@@ -766,9 +807,9 @@
   btnNew.addEventListener("click", newGame);
   document.getElementById("mask-retry").addEventListener("click", newGame);
   maskCont.addEventListener("click", function () { mask.classList.remove("is-show"); });
-  document.getElementById("btn-mute").addEventListener("click", function () {
+  btnMute.addEventListener("click", function () {
     muted = !muted;
-    this.textContent = muted ? "♪ 静" : "♪ 开";
+    this.textContent = muted ? "♪ Off" : "♪ On";
   });
 
   window.addEventListener("keydown", function (e) {
@@ -786,7 +827,7 @@
     } else if (e.code === "KeyR") {
       newGame();
     } else if (e.code === "KeyM") {
-      document.getElementById("btn-mute").click();
+      btnMute.click();
     } else if (e.code === "Escape" && swapArmed) {
       swapArmed = false; pickedCell = null; renderTiles(); updateUi();
     }
@@ -806,7 +847,7 @@
     else move(dy > 0 ? 2 : 0);
   });
 
-  /* Spark FX loop */
+  /* Triangular Persona Shard FX Loop */
   var last = performance.now();
   function fxLoop(now) {
     var dt = Math.min(0.05, (now - last) / 1000);
@@ -816,14 +857,17 @@
       var s = sparks[i];
       s.x += s.vx * dt;
       s.y += s.vy * dt;
-      s.vx *= Math.pow(0.15, dt);
-      s.vy *= Math.pow(0.15, dt);
+      s.vx *= Math.pow(0.14, dt);
+      s.vy *= Math.pow(0.14, dt);
       s.life -= dt;
       if (s.life <= 0) { sparks.splice(i, 1); continue; }
       fx.globalAlpha = Math.max(0, s.life * 1.6);
       fx.fillStyle = s.col;
       fx.beginPath();
-      fx.arc(s.x, s.y, s.rad, 0, Math.PI * 2);
+      fx.moveTo(s.x, s.y - s.rad);
+      fx.lineTo(s.x + s.rad, s.y + s.rad * 0.7);
+      fx.lineTo(s.x - s.rad * 0.8, s.y + s.rad * 0.5);
+      fx.closePath();
       fx.fill();
     }
     fx.globalAlpha = 1;

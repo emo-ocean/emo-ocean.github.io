@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>潮汐游艺厅 · Emo-Ocean Arcade</title>
-  <meta name="description" content="Emo-Ocean 原创可交互 HTML5 艺术小游艺展厅：潮汐弈灯、折光海图、孤舟乘风、回声石阵。">
+  <title>Velvet Arcade · Emo-Ocean</title>
+  <meta name="description" content="Emo-Ocean Velvet Arcade: Elden Poker, Prism Chart, and Echo Stones.">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/116006682?v=4">
   <script>
     (function () {
@@ -14,67 +14,95 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/theme/ocean-atelier.css?v=20261209">
-  <script defer src="/theme/ocean-atelier.js?v=20261209"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/theme/ocean-atelier.css?v=p3r1">
+  <script defer src="/theme/ocean-atelier.js?v=p3r1"></script>
   <style>
     .ag-hero {
+      position: relative;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 28px;
+      gap: 24px;
       flex-wrap: wrap;
-      padding: 10px 0 36px;
-      border-bottom: 1px solid var(--ea-line);
-      margin-bottom: 34px;
+      padding: 28px 32px;
+      margin-bottom: 36px;
+      background: linear-gradient(132deg, #061c56 0%, #0d45da 62%, #1360ff 100%);
+      color: #ffffff;
+      border: 2px solid #040d24;
+      box-shadow: 8px 8px 0 var(--p3-cyan);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+      overflow: hidden;
+    }
+    .ag-hero::before {
+      content: "VELVET // ARCADE";
+      position: absolute;
+      right: -12px;
+      top: -10px;
+      font-family: var(--p3-display);
+      font-size: 86px;
+      font-style: italic;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.12);
+      pointer-events: none;
     }
     .ag-hero h1 {
-      margin: 14px 0 0;
-      font-family: var(--ea-serif);
-      font-size: clamp(42px, 6vw, 72px);
-      font-weight: 600;
-      line-height: 0.98;
-      letter-spacing: -0.025em;
+      margin: 12px 0 0;
+      font-family: var(--p3-display);
+      font-size: clamp(44px, 6.2vw, 74px);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 0 #040d24;
     }
     .ag-hero h1 em {
-      font-style: italic;
-      font-weight: 500;
-      color: var(--ea-accent);
+      display: inline-block;
+      font-family: var(--p3-tech);
+      font-style: normal;
+      font-weight: 700;
+      background: #00e5ff;
+      color: #030b1e;
+      padding: 2px 12px;
       margin-left: 14px;
-      font-size: 0.72em;
+      font-size: 0.36em;
+      letter-spacing: 0.14em;
+      vertical-align: middle;
+      transform: skewX(-12deg);
+      text-shadow: none;
     }
     .ag-hero p {
-      margin: 16px 0 0;
-      max-width: 52ch;
-      font-size: 15.5px;
-      color: var(--ea-ink-soft);
+      margin: 14px 0 0;
+      max-width: 54ch;
+      font-size: 15px;
+      color: #d6e7ff;
     }
     .ag-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
     }
     .ag-card {
       display: flex;
       flex-direction: column;
-      border-radius: var(--ea-radius-lg);
-      overflow: hidden;
-      background: var(--ea-surface);
-      border: 1px solid var(--ea-line);
-      backdrop-filter: blur(18px);
-      box-shadow: var(--ea-shadow-sm);
-      transition: transform 0.45s var(--ea-ease), border-color 0.35s var(--ea-ease), box-shadow 0.45s var(--ea-ease);
+      background: var(--p3-surface);
+      border: 2px solid var(--p3-border);
+      box-shadow: var(--p3-shadow);
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+      transition: transform 0.2s var(--p3-snap), box-shadow 0.2s var(--p3-snap), border-color 0.2s var(--p3-snap);
     }
     .ag-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--ea-line-strong);
-      box-shadow: var(--ea-shadow-lg);
+      transform: translate(-3px, -5px);
+      border-color: var(--p3-cyan);
+      box-shadow: 8px 8px 0 var(--p3-cyan);
     }
     .ag-art {
       position: relative;
       aspect-ratio: 16 / 10;
       overflow: hidden;
-      border-bottom: 1px solid var(--ea-line);
+      border-bottom: 2px solid var(--p3-border);
+      background: #050f28;
       cursor: pointer;
     }
     .ag-art canvas {
@@ -84,68 +112,73 @@
     }
     .ag-art-badge {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--ea-surface);
-      border: 1px solid var(--ea-line);
-      backdrop-filter: blur(10px);
-      font-family: var(--ea-mono);
-      font-size: 10.5px;
+      top: 12px;
+      left: 12px;
+      padding: 3px 10px;
+      background: #040d24;
+      color: #00e5ff;
+      border-left: 3px solid var(--p3-crimson);
+      transform: skewX(-12deg);
+      font-family: var(--p3-mono);
+      font-size: 10px;
+      font-weight: 700;
       letter-spacing: 0.12em;
-      color: var(--ea-ink-soft);
+      text-transform: uppercase;
     }
     .ag-art-best {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--ea-surface);
-      border: 1px solid var(--ea-line);
-      backdrop-filter: blur(10px);
-      font-family: var(--ea-mono);
-      font-size: 10.5px;
-      color: var(--ea-accent);
-      font-variant-numeric: tabular-nums;
+      bottom: 10px;
+      right: 12px;
+      padding: 3px 10px;
+      background: rgba(4, 13, 36, 0.88);
+      border: 1px solid #00e5ff;
+      color: #ffd43b;
+      transform: skewX(-12deg);
+      font-family: var(--p3-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
     .ag-body {
       display: flex;
       flex-direction: column;
       flex: 1;
-      padding: 22px 24px 24px;
-    }
-    .ag-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
+      padding: 20px 22px 22px;
     }
     .ag-head h2 {
       margin: 0;
-      font-family: var(--ea-serif);
-      font-size: 29px;
-      font-weight: 600;
-      line-height: 1.1;
+      font-family: var(--p3-display);
+      font-size: 32px;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.02;
     }
     .ag-head span {
-      font-family: var(--ea-serif);
-      font-style: italic;
-      font-size: 16px;
-      color: var(--ea-ink-muted);
+      display: block;
+      margin-top: 4px;
+      font-family: var(--p3-tech);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--p3-cyan-ink);
     }
     .ag-desc {
       margin: 12px 0 10px;
-      font-size: 14.2px;
-      line-height: 1.72;
-      color: var(--ea-ink-soft);
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--p3-ink-soft);
     }
     .ag-hint {
       margin: 0 0 20px;
-      font-family: var(--ea-mono);
-      font-size: 11px;
-      color: var(--ea-ink-muted);
+      font-family: var(--p3-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--p3-ink-muted);
     }
     .ag-actions {
       margin-top: auto;
@@ -155,24 +188,24 @@
       flex-wrap: wrap;
     }
     .ag-actions .ea-btn {
-      padding: 9px 19px;
-      font-size: 13.2px;
+      padding: 9px 16px;
+      font-size: 12.5px;
     }
 
-    /* Fullscreen Gallery Theater */
+    /* Fullscreen Velvet Theater */
     .ag-modal {
       position: fixed;
       inset: 0;
       z-index: 160;
       display: flex;
       flex-direction: column;
-      padding: 16px;
-      background: rgba(6, 16, 23, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      padding: 14px;
+      background: rgba(3, 10, 28, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.35s var(--ea-ease), visibility 0.35s;
+      transition: opacity 0.24s var(--p3-snap), visibility 0.24s;
     }
     .ag-modal.is-open {
       opacity: 1;
@@ -183,14 +216,12 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      max-width: 1280px;
+      max-width: 1320px;
       width: 100%;
       margin: 0 auto;
-      border-radius: 22px;
-      overflow: hidden;
-      background: var(--ea-surface-solid);
-      border: 1px solid var(--ea-line-strong);
-      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.55);
+      background: #040d24;
+      border: 2px solid var(--p3-cyan);
+      box-shadow: 10px 10px 0 var(--p3-cobalt);
     }
     .ag-modal-bar {
       display: flex;
@@ -198,43 +229,51 @@
       justify-content: space-between;
       gap: 12px;
       padding: 10px 16px;
-      border-bottom: 1px solid var(--ea-line);
-      background: var(--ea-surface);
+      border-bottom: 2px solid var(--p3-cyan);
+      background: linear-gradient(90deg, #051336 0%, #0b2e84 100%);
       flex-wrap: wrap;
     }
     .ag-switch {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .ag-switch button {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--ea-line);
-      background: transparent;
-      color: var(--ea-ink-soft);
+      padding: 6px 13px;
+      transform: skewX(-12deg);
+      border: 1.5px solid rgba(0, 229, 255, 0.45);
+      background: rgba(4, 13, 36, 0.65);
+      color: #cfe4ff;
+      font-family: var(--p3-tech);
       font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.16s var(--p3-snap);
     }
-    .ag-switch button:hover { color: var(--ea-ink); border-color: var(--ea-accent); }
+    .ag-switch button:hover {
+      background: #00e5ff;
+      color: #030b1e;
+    }
     .ag-switch button.is-active {
-      background: var(--ea-ink);
-      color: var(--ea-bg);
-      border-color: var(--ea-ink);
+      background: #ffffff;
+      color: #040d24;
+      border-color: #00e5ff;
+      box-shadow: 3px 3px 0 #00e5ff;
     }
     .ag-modal-frame {
       flex: 1;
       width: 100%;
       border: 0;
-      background: var(--ea-stage-bg);
+      background: #030917;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 960px) {
       .ag-grid { grid-template-columns: 1fr; }
+      .ag-hero { clip-path: none; }
       .ag-modal { padding: 0; }
-      .ag-modal-box { border-radius: 0; }
     }
   </style>
 </head>
@@ -242,33 +281,33 @@
   <main>
     <section class="ag-hero ea-reveal">
       <div>
-        <span class="ea-eyebrow">Curated Interactive Wing · 01–04</span>
-        <h1>潮汐游艺厅<em>Arcade</em></h1>
-        <p>四件纯原生 HTML5 / Canvas 与 Web Audio 手工合成的小游艺，无需外链依赖，支持昼夜双色实时联动、键盘与触控操作，并自动在本地留存你的最高纪录。</p>
+        <span class="ea-eyebrow">INTERACTIVE DECK // 01–03</span>
+        <h1>Velvet Arcade<em>Deck</em></h1>
+        <p>Three self-contained browser games embedded directly into Emo-Ocean — featuring tactical roguelike poker combat, multi-beam astral optics, and Velvet Arcana tile synthesis.</p>
       </div>
-      <a class="ea-btn ea-btn-ghost" href="/">← 返回学习手记</a>
+      <a class="ea-btn ea-btn-primary" href="/"><span>← Back to Records</span></a>
     </section>
 
-    <section class="ag-grid" id="ag-grid" aria-label="小游戏展品列表"></section>
+    <section class="ag-grid" id="ag-grid" aria-label="Arcade Games"></section>
   </main>
 
   <footer id="footer">
-    <div>© <span id="yr"></span> <a href="/">Emo-Ocean Learning Records</a> · 潮汐游艺厅</div>
-    <div>零外部依赖 · 原生 Canvas 与程序化声景</div>
+    <div>© <span id="yr"></span> <a href="/">Emo-Ocean Learning Records</a> // VELVET ARCADE</div>
+    <div>SELF-CONTAINED HTML5 · CANVAS &amp; WEB AUDIO</div>
   </footer>
 
-  <div class="ag-modal" id="ag-modal" role="dialog" aria-modal="true" aria-label="沉浸游玩窗口">
+  <div class="ag-modal" id="ag-modal" role="dialog" aria-modal="true" aria-label="Game Theater">
     <div class="ag-modal-box">
       <div class="ag-modal-bar">
         <div class="ag-switch" id="ag-switch"></div>
         <div style="display:inline-flex;gap:8px;align-items:center;">
-          <button type="button" class="ea-chip-btn" id="ag-reload">↻ 重载</button>
-          <a class="ea-chip-btn" id="ag-ext" href="/games/tide-lantern.html">独立全屏 ↗</a>
-          <button type="button" class="ea-chip-btn" id="ag-theme">◐ 昼夜</button>
-          <button type="button" class="ea-chip-btn" id="ag-close">✕ 关闭</button>
+          <button type="button" class="ea-chip-btn" id="ag-reload"><span>↻ Reload</span></button>
+          <a class="ea-chip-btn" id="ag-ext" href="/games/elden-poker.html"><span>Standalone ↗</span></a>
+          <button type="button" class="ea-chip-btn" id="ag-theme"><span>◐ Mode</span></button>
+          <button type="button" class="ea-chip-btn" id="ag-close"><span>✕ Close</span></button>
         </div>
       </div>
-      <iframe class="ag-modal-frame" id="ag-iframe" data-atelier-game="" title="Game theater" allow="fullscreen"></iframe>
+      <iframe class="ag-modal-frame" id="ag-iframe" data-atelier-game="" title="Game Theater" allow="fullscreen"></iframe>
     </div>
   </div>
 
@@ -293,26 +332,26 @@
         var card = document.createElement("article");
         card.className = "ag-card ea-reveal ea-reveal-delay-" + Math.min(3, idx);
         card.innerHTML =
-          '<div class="ag-art" data-launch="' + g.id + '" title="点击打开 ' + g.title + '">' +
+          '<div class="ag-art" data-launch="' + g.id + '" title="Launch ' + g.title + '">' +
           '  <canvas id="pv-' + g.id + '"></canvas>' +
-          '  <span class="ag-art-badge">NO.' + g.num + ' · ' + g.genre + '</span>' +
+          '  <span class="ag-art-badge">NO.' + g.num + " · " + g.genre + "</span>" +
           '  <span class="ag-art-best" data-best-for="' + g.id + '"></span>' +
-          '</div>' +
+          "</div>" +
           '<div class="ag-body">' +
-          '  <div class="ag-head"><h2>' + g.title + '</h2><span>' + g.en + '</span></div>' +
-          '  <p class="ag-desc">' + g.desc + '</p>' +
-          '  <p class="ag-hint">' + g.hint + '</p>' +
+          '  <div class="ag-head"><h2>' + g.title + "</h2><span>" + g.sub + "</span></div>" +
+          '  <p class="ag-desc">' + g.desc + "</p>" +
+          '  <p class="ag-hint">' + g.hint + "</p>" +
           '  <div class="ag-actions">' +
-          '    <button type="button" class="ea-btn ea-btn-primary" data-launch="' + g.id + '">沉浸游玩 →</button>' +
-          '    <a class="ea-btn ea-btn-ghost" href="' + g.url + '">独立页 ↗</a>' +
-          '  </div>' +
-          '</div>';
+          '    <button type="button" class="ea-btn ea-btn-primary" data-launch="' + g.id + '"><span>PLAY IN THEATER ▸</span></button>' +
+          '    <a class="ea-btn ea-btn-ghost" href="' + g.url + '"><span>STANDALONE ↗</span></a>' +
+          "  </div>" +
+          "</div>";
         grid.appendChild(card);
 
         var sb = document.createElement("button");
         sb.type = "button";
         sb.dataset.id = g.id;
-        sb.textContent = g.num + " " + g.title;
+        sb.textContent = g.num + " · " + g.title;
         sb.addEventListener("click", function () { openTheater(g); });
         sw.appendChild(sb);
 
@@ -325,7 +364,7 @@
           var el = document.querySelector('[data-best-for="' + g.id + '"]');
           if (!el) return;
           var txt = A.readBest(g);
-          el.textContent = txt === "—" ? "待启封" : "BEST · " + txt;
+          el.textContent = txt === "—" ? (g.defaultTag || "READY") : "BEST · " + txt;
         });
       }
       refreshRecords();
@@ -381,10 +420,6 @@
         if (deep) openTheater(deep);
       }
 
-      /* Bespoke animated generative preview plates */
-      var isDark = A.resolveEffectiveTheme() === "dark";
-      window.addEventListener("atelier-theme-change", function (e) { isDark = e.detail.effective === "dark"; });
-
       function resizePreviews() {
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         previewDrawers.forEach(function (p) {
@@ -405,94 +440,81 @@
           previewDrawers.forEach(function (p) {
             var c = p.ctx, w = p.w, h = p.h;
             if (!c || !w) return;
-            var bg0 = isDark ? "#081a26" : "#f3eee2";
-            var bg1 = isDark ? "#050f16" : "#dce3dd";
-            var accent = isDark ? "#63cddb" : "#0d5c6e";
-            var warm = isDark ? "#e8925a" : "#c2552d";
-            var gold = isDark ? "#f3c76e" : "#c98a26";
             var g = c.createLinearGradient(0, 0, w, h);
-            g.addColorStop(0, bg0); g.addColorStop(1, bg1);
-            c.fillStyle = g; c.fillRect(0, 0, w, h);
+            g.addColorStop(0, "#041131");
+            g.addColorStop(1, "#0b318f");
+            c.fillStyle = g;
+            c.fillRect(0, 0, w, h);
 
-            if (p.id === "tide-lantern") {
-              for (var r = 0; r < 4; r++) {
-                var rr = ((t * 36 + r * 38) % 152) + 10;
-                c.beginPath(); c.arc(w * 0.44, h * 0.54, rr, 0, Math.PI * 2);
-                c.strokeStyle = r % 2 === 0 ? accent : warm;
-                c.globalAlpha = Math.max(0, 1 - rr / 162) * 0.65;
-                c.lineWidth = 1.6; c.stroke();
+            // Diagonal cyan slash backdrop
+            c.fillStyle = "rgba(0, 229, 255, 0.1)";
+            c.beginPath();
+            c.moveTo(w * 0.55, 0); c.lineTo(w * 0.78, 0); c.lineTo(w * 0.45, h); c.lineTo(w * 0.22, h);
+            c.closePath();
+            c.fill();
+
+            if (p.id === "elden-poker") {
+              var suits = ["♠", "♥", "♦", "♣"];
+              var ranks = ["A", "K", "Q", "J"];
+              for (var i = 0; i < 4; i++) {
+                var ang = (i - 1.5) * 0.2 + Math.sin(t * 1.8 + i) * 0.04;
+                c.save();
+                c.translate(w * 0.5 + (i - 1.5) * 28, h * 0.58 + Math.abs(i - 1.5) * 5);
+                c.rotate(ang);
+                c.fillStyle = i === 1 ? "#040d24" : "#f6f9ff";
+                c.strokeStyle = i === 1 ? "#ffd43b" : "#00e5ff";
+                c.lineWidth = 2;
+                c.fillRect(-24, -36, 48, 72);
+                c.strokeRect(-24, -36, 48, 72);
+                c.fillStyle = i === 1 ? "#ffd43b" : (i === 2 ? "#ff295c" : "#072575");
+                c.font = '700 15px "JetBrains Mono", monospace';
+                c.textAlign = "center";
+                c.textBaseline = "middle";
+                c.fillText(ranks[i] + suits[i], 0, 0);
+                c.restore();
               }
-              c.globalAlpha = 1;
-              [[0.44, 0.54, 8, warm], [0.66, 0.42, 6.5, gold], [0.27, 0.39, 5.5, warm], [0.62, 0.68, 5, accent]].forEach(function (pt, i) {
-                var px = w * pt[0] + Math.sin(t + i * 2) * 6;
-                var py = h * pt[1] + Math.cos(t * 0.9 + i) * 5;
-                var rg = c.createRadialGradient(px, py, 1, px, py, pt[2] * 3.4);
-                rg.addColorStop(0, pt[3]); rg.addColorStop(1, "rgba(0,0,0,0)");
-                c.fillStyle = rg; c.beginPath(); c.arc(px, py, pt[2] * 3.4, 0, Math.PI * 2); c.fill();
-                c.fillStyle = "#fff9ee"; c.beginPath(); c.arc(px, py, pt[2] * 0.52, 0, Math.PI * 2); c.fill();
-              });
             } else if (p.id === "prism-chart") {
-              c.strokeStyle = isDark ? "rgba(186,220,230,0.09)" : "rgba(16,33,46,0.09)";
+              c.strokeStyle = "rgba(0, 229, 255, 0.14)";
               c.lineWidth = 0.8;
-              for (var gx = 32; gx < w; gx += 32) { c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx, h); c.stroke(); }
-              for (var gy = 32; gy < h; gy += 32) { c.beginPath(); c.moveTo(0, gy); c.lineTo(w, gy); c.stroke(); }
-              c.lineWidth = 2.6; c.lineCap = "round";
-              c.strokeStyle = gold;
-              c.beginPath(); c.moveTo(w * 0.14, h * 0.58); c.lineTo(w * 0.46, h * 0.58); c.lineTo(w * 0.46, h * 0.28); c.lineTo(w * 0.8, h * 0.28); c.stroke();
-              c.strokeStyle = accent;
-              c.beginPath(); c.moveTo(w * 0.46, h * 0.58); c.lineTo(w * 0.78, h * 0.58); c.lineTo(w * 0.78, h * 0.78); c.stroke();
-              var pulse = Math.sin(t * 2.5) * 0.08;
-              [[0.46, 0.58, -0.78 + pulse], [0.46, 0.28, -0.78], [0.78, 0.58, 0.78]].forEach(function (m) {
+              for (var gx = 28; gx < w; gx += 28) { c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx, h); c.stroke(); }
+              for (var gy = 28; gy < h; gy += 28) { c.beginPath(); c.moveTo(0, gy); c.lineTo(w, gy); c.stroke(); }
+              c.lineWidth = 3;
+              c.strokeStyle = "#00e5ff";
+              c.beginPath(); c.moveTo(w * 0.14, h * 0.62); c.lineTo(w * 0.48, h * 0.62); c.lineTo(w * 0.48, h * 0.28); c.lineTo(w * 0.82, h * 0.28); c.stroke();
+              c.strokeStyle = "#ff295c";
+              c.beginPath(); c.moveTo(w * 0.48, h * 0.62); c.lineTo(w * 0.78, h * 0.62); c.lineTo(w * 0.78, h * 0.8); c.stroke();
+              var pulse = Math.sin(t * 2.6) * 0.08;
+              [[0.48, 0.62, -0.78 + pulse], [0.48, 0.28, -0.78], [0.78, 0.62, 0.78]].forEach(function (m) {
                 c.save(); c.translate(w * m[0], h * m[1]); c.rotate(m[2]);
-                c.strokeStyle = isDark ? "#e6d2a4" : "#88622a"; c.lineWidth = 5;
-                c.beginPath(); c.moveTo(-16, 0); c.lineTo(16, 0); c.stroke();
+                c.strokeStyle = "#ffffff"; c.lineWidth = 5;
+                c.beginPath(); c.moveTo(-14, 0); c.lineTo(14, 0); c.stroke();
                 c.restore();
               });
-              c.fillStyle = gold; c.beginPath(); c.arc(w * 0.8, h * 0.28, 7, 0, Math.PI * 2); c.fill();
-              c.fillStyle = accent; c.beginPath(); c.arc(w * 0.78, h * 0.78, 7, 0, Math.PI * 2); c.fill();
-            } else if (p.id === "paper-skiff") {
-              c.fillStyle = isDark ? "#eae2cf" : "#cc5d34";
-              c.beginPath(); c.arc(w * 0.72, h * 0.34, h * 0.16, 0, Math.PI * 2); c.fill();
-              if (isDark) {
-                c.fillStyle = bg0;
-                c.beginPath(); c.arc(w * 0.69, h * 0.32, h * 0.14, 0, Math.PI * 2); c.fill();
-              }
-              c.beginPath();
-              for (var x = 0; x <= w; x += 8) {
-                var y = h * 0.66 + Math.sin(x * 0.017 - t * 1.9) * 18 + Math.cos(x * 0.008 + t) * 8;
-                if (x === 0) c.moveTo(x, y); else c.lineTo(x, y);
-              }
-              c.lineTo(w, h); c.lineTo(0, h); c.closePath();
-              c.fillStyle = isDark ? "#0d3a4b" : "#0e5c6e"; c.fill();
-              var bx = w * 0.36;
-              var by = h * 0.66 + Math.sin(bx * 0.017 - t * 1.9) * 18 + Math.cos(bx * 0.008 + t) * 8;
-              var ang = Math.atan(0.017 * 18 * Math.cos(bx * 0.017 - t * 1.9));
-              c.save(); c.translate(bx, by - 2); c.rotate(ang);
-              c.fillStyle = "#fcf8ef";
-              c.beginPath(); c.moveTo(-11, -3); c.lineTo(2, -24); c.lineTo(11, -3); c.closePath(); c.fill();
-              c.fillStyle = isDark ? "#dce6e8" : "#122a3a";
-              c.beginPath(); c.moveTo(-22, -4); c.lineTo(23, -5); c.lineTo(14, 5); c.lineTo(-14, 5); c.closePath(); c.fill();
-              c.restore();
+              c.fillStyle = "#00e5ff"; c.beginPath(); c.arc(w * 0.82, h * 0.28, 6.5, 0, Math.PI * 2); c.fill();
+              c.fillStyle = "#ff295c"; c.beginPath(); c.arc(w * 0.78, h * 0.8, 6.5, 0, Math.PI * 2); c.fill();
             } else if (p.id === "echo-stones") {
-              var sz = Math.min(w, h) * 0.62;
+              var sz = Math.min(w, h) * 0.64;
               var sx = (w - sz) / 2, sy = (h - sz) / 2, gap = 7, cell = (sz - gap * 2) / 3;
-              var palette = [isDark ? "#153242" : "#e6ece7", accent, isDark ? "#1a5c6e" : "#88b9c0", warm, isDark ? "#11202c" : "#13232e", gold];
-              var glyphs = ["露", "潮", "澜", "曜", "沧溟", "穹"];
+              var fills = ["#0f47db", "#00d8ff", "#1762ff", "#ff295c", "#040d24", "#ffd43b"];
+              var labels = ["0", "I", "IV", "X", "XXI", "XX"];
               for (var idx = 0; idx < 9; idx++) {
                 var rr2 = Math.floor(idx / 3), cc2 = idx % 3;
                 var tx = sx + cc2 * (cell + gap), ty = sy + rr2 * (cell + gap);
                 if (idx % 2 === 0 || idx === 3 || idx === 5) {
-                  var pi = (idx === 4) ? 4 : (idx % 6);
-                  var lift = idx === 4 ? Math.sin(t * 2.1) * 2.5 : 0;
-                  c.fillStyle = palette[pi];
-                  c.beginPath(); c.roundRect(tx, ty + lift, cell, cell, 8); c.fill();
-                  c.fillStyle = pi === 0 ? (isDark ? "#dce8ec" : "#163340") : (pi === 4 ? "#f6d586" : "#fffaf2");
-                  c.font = '600 ' + (idx === 4 ? 13 : 16) + 'px "Noto Serif SC", serif';
+                  var pi = idx === 4 ? 4 : idx % 6;
+                  var lift = idx === 4 ? Math.sin(t * 2.4) * 2.5 : 0;
+                  c.fillStyle = fills[pi];
+                  c.fillRect(tx, ty + lift, cell, cell);
+                  c.strokeStyle = pi === 4 ? "#ffd43b" : "#ffffff";
+                  c.lineWidth = 1.4;
+                  c.strokeRect(tx, ty + lift, cell, cell);
+                  c.fillStyle = (pi === 1 || pi === 5) ? "#040d24" : (pi === 4 ? "#ffd43b" : "#ffffff");
+                  c.font = '700 14px "JetBrains Mono", monospace';
                   c.textAlign = "center"; c.textBaseline = "middle";
-                  c.fillText(glyphs[pi], tx + cell / 2, ty + cell / 2 + lift);
+                  c.fillText(labels[pi], tx + cell / 2, ty + cell / 2 + lift);
                 } else {
-                  c.fillStyle = isDark ? "rgba(186,220,230,0.08)" : "rgba(16,33,46,0.07)";
-                  c.beginPath(); c.roundRect(tx, ty, cell, cell, 8); c.fill();
+                  c.strokeStyle = "rgba(0, 229, 255, 0.25)";
+                  c.strokeRect(tx, ty, cell, cell);
                 }
               }
             }

@@ -1,24 +1,22 @@
 <!DOCTYPE html>
-<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="en">
 <head>
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
-    <link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap' rel='stylesheet'><link rel='stylesheet' href='/theme/ocean-atelier.css?v=20261209'><script defer src='/theme/ocean-atelier.js?v=20261209'></script>
+    <link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' rel='stylesheet'><link rel='stylesheet' href='/theme/ocean-atelier.css?v=p3r1'><script defer src='/theme/ocean-atelier.js?v=p3r1'></script>
     <link rel="icon" href="https://avatars.githubusercontent.com/u/116006682?v=4"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
 <meta name="description" content="mos管由半导体材料Si构成，其导电性介于导体和绝缘体之间，因此为了提高其导电性，可以在纯Si晶体中引入杂质（掺杂），掺杂分为两种类型：
 
-1.磷为代表的五价元素 P 
-1s2 2s2 2p6 3s2 3p3 共存在五个价电子（最外层电子） 和硅原子 3s2 3p2 掺杂时四个电子和周围硅形成共价键，剩余一个电子束缚很松，多于电子能级位于导带下方极近的位置（施主能级）。">
+1.">
 <meta property="og:title" content="MOS管">
 <meta property="og:description" content="mos管由半导体材料Si构成，其导电性介于导体和绝缘体之间，因此为了提高其导电性，可以在纯Si晶体中引入杂质（掺杂），掺杂分为两种类型：
 
-1.磷为代表的五价元素 P 
-1s2 2s2 2p6 3s2 3p3 共存在五个价电子（最外层电子） 和硅原子 3s2 3p2 掺杂时四个电子和周围硅形成共价键，剩余一个电子束缚很松，多于电子能级位于导带下方极近的位置（施主能级）。">
+1.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://emo-ocean.github.io/post/MOS-guan.html">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/116006682?v=4">
@@ -57,7 +55,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     <div id="header">
 <h1 class="postTitle">MOS管</h1>
 <div class="title-right">
-    <a href="https://emo-ocean.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+    <a href="https://emo-ocean.github.io" id="buttonHome" class="btn btn-invisible circle" title="home">
         <svg class="octicon" width="16" height="16">
             <path id="pathHome" fill-rule="evenodd"></path>
         </svg>
@@ -70,7 +68,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     </a>
     
 
-    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="switch theme">
         <svg class="octicon" width="16" height="16" >
             <path id="themeSwitch" fill-rule="evenodd"></path>
         </svg>
@@ -124,7 +122,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>PCl₅ 被说成 sp³d 杂化，并不是因为 P 的 3d 真正参与成键，而是因为分子需要 5 个等价成键方向（VSEPR → 三角双锥），所以用“sp³d 杂化”来描述是一种 几何模型上的近似。在现代量子化学的严格描述里，3d 贡献几乎可以忽略，成键主要靠 3s、3p 轨道和 Cl 的 3p 轨道相互作用。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
 
-<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">comments</button>
 <div class="comments" id="comments"></div>
 
 </div>
@@ -141,7 +139,7 @@ if("2024-07-18"!=""){
     var startSite=new Date("2024-07-18");
     var diff=now.getTime()-startSite.getTime();
     var diffDay=Math.floor(diff/(1000*60*60*24));
-    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+    document.getElementById("runday").innerHTML="run "+diffDay+" day(s)"+" • ";
 }
 </script></div>
 </body>

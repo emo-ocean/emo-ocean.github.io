@@ -1,32 +1,20 @@
 <!DOCTYPE html>
-<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="en">
 <head>
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
-    <link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap' rel='stylesheet'><link rel='stylesheet' href='/theme/ocean-atelier.css?v=20261209'><script defer src='/theme/ocean-atelier.js?v=20261209'></script>
+    <link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' rel='stylesheet'><link rel='stylesheet' href='/theme/ocean-atelier.css?v=p3r1'><script defer src='/theme/ocean-atelier.js?v=p3r1'></script>
     <link rel="icon" href="https://avatars.githubusercontent.com/u/116006682?v=4"><script>
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
 <meta name="description" content="# Computer Network SMTP Lab
-### email：zehaiyu589@gmail.com （源码文章最后附有）
-### programming assignment : [SMTP.pdf](https://github.com/user-attachments/files/16276898/SMTP.pdf)
-### programming assignment and others from 🥇 https://media.pearsoncmg.com/ph/esm/ecs_kurose_compnetwork_8/cw/
-
-## 程序大致流程 👍 
-
-> 建立TCP连接。">
+### email：zehaiyu589@gmail.">
 <meta property="og:title" content="SMTP实验">
 <meta property="og:description" content="# Computer Network SMTP Lab
-### email：zehaiyu589@gmail.com （源码文章最后附有）
-### programming assignment : [SMTP.pdf](https://github.com/user-attachments/files/16276898/SMTP.pdf)
-### programming assignment and others from 🥇 https://media.pearsoncmg.com/ph/esm/ecs_kurose_compnetwork_8/cw/
-
-## 程序大致流程 👍 
-
-> 建立TCP连接。">
+### email：zehaiyu589@gmail.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://emo-ocean.github.io/post/SMTP-shi-yan.html">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/116006682?v=4">
@@ -75,7 +63,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     <div id="header">
 <h1 class="postTitle">SMTP实验</h1>
 <div class="title-right">
-    <a href="https://emo-ocean.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+    <a href="https://emo-ocean.github.io" id="buttonHome" class="btn btn-invisible circle" title="home">
         <svg class="octicon" width="16" height="16">
             <path id="pathHome" fill-rule="evenodd"></path>
         </svg>
@@ -88,7 +76,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     </a>
     
 
-    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="switch theme">
         <svg class="octicon" width="16" height="16" >
             <path id="themeSwitch" fill-rule="evenodd"></path>
         </svg>
@@ -319,7 +307,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <span class="pl-s1">clientSocket</span>.<span class="pl-c1">close</span>()</pre></div></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
 
-<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">comments</button>
 <div class="comments" id="comments"></div>
 
 </div>
@@ -336,7 +324,7 @@ if("2024-07-18"!=""){
     var startSite=new Date("2024-07-18");
     var diff=now.getTime()-startSite.getTime();
     var diffDay=Math.floor(diff/(1000*60*60*24));
-    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+    document.getElementById("runday").innerHTML="run "+diffDay+" day(s)"+" • ";
 }
 </script></div>
 </body>
